@@ -1,0 +1,16 @@
+# Stable entity: script.tv_pic
+# Open the existing h2-hosted front-camera snapshot URL with the webOS launcher.
+# The h2 snapshot hostname is retained from the live configuration; changing it needs endpoint verification.
+tv_pic:
+  alias: 'Living room TV: open front-camera snapshot'
+  description: Open the existing h2-hosted front-camera snapshot URL with the webOS launcher.
+  icon: mdi:cctv
+  mode: single
+  sequence:
+    - service: webostv.command
+      target:
+        entity_id: media_player.living_room_tv
+      data:
+        command: system.launcher/open
+        payload:
+          target: https://legacy-ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}

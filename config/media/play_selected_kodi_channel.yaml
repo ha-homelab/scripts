@@ -1,0 +1,20 @@
+# Stable entity: script.play_kodi_channel
+# Use the existing selector-attribute lookup and JSON channel sensor template to request a Kodi channel.
+# The selector is read with state_attr(..., 'state'), which may be undefined. Preserve it pending validation against the real Kodi caller and sensor.
+play_kodi_channel:
+  alias: 'Kodi: play selected channel using legacy lookup'
+  description: Use the existing selector-attribute lookup and JSON channel sensor template to request a Kodi channel.
+  icon: mdi:television-play
+  mode: single
+  sequence:
+    - service: media_player.play_media
+      target:
+        entity_id: media_player.192_168_160_1
+      data:
+        media_content_type: CHANNEL
+        media_content_id: |
+          {% set channelid = state_attr('input_select.kodi_channel_selector', 'state') %} {% set channels = (states('sensor.kodi_channels') | from_json) %} {% for channel in channels %}
+            {% if channel.label == channelid %}
+              {{ channel.channelid }}
+            {% endif %}
+          {% endfor %}
