@@ -1,0 +1,52 @@
+# Stable entity: script.garagemotion
+# Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05 and 23:00.
+# Keep the time condition after the snapshot and desktop notifications so those actions remain unconditional.
+garagemotion:
+  alias: 'Garage camera: send motion notifications'
+  description: Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05
+    and 23:00.
+  icon: mdi:cctv
+  mode: single
+  sequence:
+    - data:
+        entity_id: camera.garage_camera
+        filename: /config/www/garage_camera_alert.jpg
+      service: camera.snapshot
+    - service: notify.roomba
+      data:
+        title: Garage
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
+    - service: notify.imac21
+      data:
+        title: Garage
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
+    - condition: time
+      after: 09:05:00
+      before: '23:00:00'
+    - service: notify.mobile_app_als_iphone2
+      data:
+        message: garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          attachment:
+            content-type: jpeg
+          push:
+            category: camera
+          entity_id: camera.garage_camera
+          actions:
+            - action: porch_light_on
+              title: Porch light
+            - action: Dismiss
+              title: Dismiss
+    - service: notify.chrome
+      data_template:
+        message: garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          icon: https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
+          image: https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
+          url: https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
