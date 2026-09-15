@@ -1,0 +1,17 @@
+# Stable entity: script.tv_pic2
+# Send the existing front-camera notification and attachment data to the living room TV.
+# The existing h2 attachment URL and local image paths are retained; changing the notification format needs TV verification.
+tv_pic2:
+  alias: 'Living room TV: notify with front-camera snapshot'
+  description: Send the existing front-camera notification and attachment data to the living room TV.
+  icon: mdi:cctv
+  mode: single
+  sequence:
+    - data:
+        data:
+          attachment:
+            url: https://h2.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
+            image: /config/www/front_camera_alert.jpg
+            icon: /config/www/front_camera_alert.jpg
+        message: Someone at the Front Camera
+      service: notify.living_room_tv

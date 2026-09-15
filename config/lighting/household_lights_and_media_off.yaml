@@ -1,0 +1,55 @@
+# Stable entity: script.turn_off_living_room
+# Turn off the original multi-room light and switch lists, then invoke the iNew host shutdown helper.
+# Despite the stable legacy key, this affects multiple rooms and shuts down iNew. Do not narrow the targets as a naming cleanup.
+turn_off_living_room:
+  alias: 'Household: turn off lights and media power'
+  description: Turn off the original multi-room light and switch lists, then invoke the iNew host shutdown helper.
+  icon: mdi:home-lightbulb-outline
+  mode: single
+  sequence:
+    - service: light.turn_off
+      entity_id:
+        - light.bedroom_light_dimmer_l
+        - light.hall_1_m
+        - light.hall_2_m
+        - light.arc_lamp
+        - light.black_lamp
+        - light.led_under_cabinet_2_l
+        - light.led_under_cabinet_l
+        - light.kitchen_lamp_m
+        - light.bathroom_two_light_l
+        - light.50w_l
+        - light.fireplace_led_ll
+        - light.tiny_garland_ll
+        - light.bathroom_mirror_light
+        - light.dining_lights_dimmer_l
+        - light.balcony
+        - light.porch_one
+        - light.porch_two
+        - light.garage_one
+        - light.garage_two
+        - light.garage_three
+        - light.arc_lamp2
+        - light.backdoor_porch
+        - light.living_wall_dimmer_l
+        - light.bedroom_one
+        - light.bedroom_two
+        - light.bedroom_three
+        - light.bedroom_four
+        - light.bedroom_five
+    - service: switch.turn_off
+      entity_id:
+        - switch.studio_wall_lamp
+        - switch.fireplace_l
+        - switch.stage_led_l
+        - switch.tiny_garland_ll
+        - switch.fireplace_led_ll
+        - switch.50w_ll
+        - switch.tv_backlight_l
+        - switch.mishka_bedroom_desk_lamp_l
+        - switch.dining_wall_lights_l
+        - switch.living_room_light_l
+        - switch.tv_l
+        - switch.audio_l
+        - switch.audiosystem_l
+    - service: shell_command.shutdown_inew

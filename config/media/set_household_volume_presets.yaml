@@ -1,0 +1,20 @@
+# Stable entity: script.volume_down
+# Set the existing Al Mini, Echo, and iMac volume levels to 45%, 20%, and 45% respectively.
+volume_down:
+  alias: 'Media: set household volume presets'
+  description: Set the existing Al Mini, Echo, and iMac volume levels to 45%, 20%, and 45% respectively.
+  icon: mdi:volume-medium
+  mode: single
+  sequence:
+    - service: media_player.volume_set
+      data:
+        entity_id: media_player.al_mini
+        volume_level: 0.45
+    - service: media_player.volume_set
+      data:
+        entity_id: media_player.vitaly_s_echo
+        volume_level: 0.2
+    - service: media_player.volume_set
+      data:
+        entity_id: media_player.imac21
+        volume_level: 0.45
