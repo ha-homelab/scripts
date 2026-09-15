@@ -1,0 +1,52 @@
+# Stable entity: script.frontmotion
+# Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05 and 23:00.
+# Keep the time condition after the snapshot and desktop notifications so those actions remain unconditional.
+frontmotion:
+  alias: 'Front camera: send motion notifications'
+  description: Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05
+    and 23:00.
+  icon: mdi:cctv
+  mode: single
+  sequence:
+    - data:
+        entity_id: camera.front_camera
+        filename: /config/www/front_camera_alert.jpg
+      service: camera.snapshot
+    - service: notify.roomba
+      data:
+        title: Front Camera
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
+    - service: notify.imac21
+      data:
+        title: Front Camera
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
+    - condition: time
+      after: '9:05:00'
+      before: '23:00:00'
+    - service: notify.chrome
+      data_template:
+        message: Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          icon: https://ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
+          image: https://ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
+          url: https://ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
+    - service: notify.mobile_app_als_iphone2
+      data:
+        message: Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          attachment:
+            content-type: jpeg
+          push:
+            category: camera
+          entity_id: camera.front_camera
+          actions:
+            - action: porch_light_on
+              title: Porch light
+            - action: Dismiss
+              title: Dismiss
