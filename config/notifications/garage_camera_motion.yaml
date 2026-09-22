@@ -1,9 +1,9 @@
 # Stable entity: script.garagemotion
-# Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05 and 23:00.
+# Take a garage-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.
 # Keep the time condition after the snapshot and desktop notifications so those actions remain unconditional.
 garagemotion:
   alias: 'Garage camera: send motion notifications'
-  description: Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05
+  description: Take a garage-camera snapshot and notify desktops; send browser notifications between 09:05
     and 23:00.
   icon: mdi:cctv
   mode: single
@@ -35,26 +35,11 @@ garagemotion:
     before: '23:00:00'
   - action: script.notify_optional
     data:
-      notify_service: notify.mobile_app_als_iphone2
+      notify_service: html5.send_message
       notify_data:
         message: garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        entity_id: notify.chrome
+        icon: /local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
+        image: /local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
         data:
-          attachment:
-            content-type: jpeg
-          push:
-            category: camera
-          entity_id: camera.garage_camera
-          actions:
-          - action: porch_light_on
-            title: Porch light
-          - action: Dismiss
-            title: Dismiss
-  - action: script.notify_optional
-    data:
-      notify_service: notify.chrome
-      notify_data:
-        message: garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-        data:
-          icon: https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
-          image: https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
-          url: https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}
+          url: /local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}

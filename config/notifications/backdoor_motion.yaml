@@ -1,10 +1,10 @@
 # Stable entity: script.backdoormotion
-# Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also notify the phone and run the existing porch-light fade.
-# The time condition stops only the remaining phone/light actions; desktop notifications happen first. Preserve the fade sequence and final off state.
+# Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repeat the browser notification and run the existing porch-light fade.
+# The time condition stops only the remaining browser/light actions; desktop notifications happen first. Preserve the fade sequence and final off state.
 backdoormotion:
   alias: 'Backdoor: notify and pulse porch light'
-  description: Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also notify the phone and
-    run the existing porch-light fade.
+  description: Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repeat the browser
+    notification and run the existing porch-light fade.
   icon: mdi:motion-sensor
   mode: single
   sequence:
@@ -14,13 +14,14 @@ backdoormotion:
     service: camera.snapshot
   - action: script.notify_optional
     data:
-      notify_service: notify.chrome
+      notify_service: html5.send_message
       notify_data:
         message: backdoor Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        entity_id: notify.chrome
+        icon: /local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}
+        image: /local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}
         data:
-          icon: https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}
-          image: https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}
-          url: https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}
+          url: /local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
@@ -44,25 +45,12 @@ backdoormotion:
     before: '22:00:00'
   - action: script.notify_optional
     data:
-      notify_service: notify.mobile_app_als_iphone2
-      notify_data:
-        message: backdoor Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-        data:
-          attachment:
-            content-type: jpeg
-          push:
-            category: camera
-          entity_id: camera.backdoor_camera
-          actions:
-          - action: porch_light_on
-            title: Porch light
-          - action: Dismiss
-            title: Dismiss
-  - action: script.notify_optional
-    data:
-      notify_service: notify.chrome
+      notify_service: html5.send_message
       notify_data:
         message: Backdoor Motion
+        entity_id: notify.chrome
+        data:
+          url: /
   - service: light.turn_on
     entity_id: light.backdoor_porch
     data:

@@ -2,6 +2,14 @@
 
 The YAML object key is the stable script identifier. Display names and file locations can change without renaming callers.
 
+## Notification follow-up
+
+Chrome callers now use modern HTML5 delivery to the registered `notify.chrome`
+entity. The owner retired the old iPhone and Pushbullet destinations; their active
+calls are removed. `tv_pic2` uses the confirmed LG notifier and supported camera
+icon field. The original service-snapshot notes below describe the import, not
+current delivery status.
+
 ## Scope
 
 The source folder contains 54 scripts; the live instance also has scripts from other configuration sources. This repository does not replace those other sources.
@@ -10,7 +18,7 @@ The source folder contains 54 scripts; the live instance also has scripts from o
 
 **Backdoor: notify and pulse porch light**
 
-Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also notify the phone and run the existing porch-light fade.
+Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repeat the browser notification and run the existing porch-light fade.
 
 - Entity: `script.backdoormotion`
 - File: [config/notifications/backdoor_motion.yaml](../config/notifications/backdoor_motion.yaml)
@@ -22,7 +30,7 @@ Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also noti
 
 **Front porch: notify and blink switches**
 
-Notify Chrome and Pushbullet, then pulse the two existing front-porch switches with the original three- and two-second delays.
+Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays.
 
 - Entity: `script.blinkmotion`
 - File: [config/notifications/front_porch_motion.yaml](../config/notifications/front_porch_motion.yaml)
@@ -75,7 +83,7 @@ Turn the arc lamp on, wait ten seconds, then send its existing turn-off command 
 
 **Front camera: send motion notifications**
 
-Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05 and 23:00.
+Take a front-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.
 
 - Entity: `script.frontmotion`
 - File: [config/notifications/front_camera_motion.yaml](../config/notifications/front_camera_motion.yaml)
@@ -87,7 +95,7 @@ Take a front-camera snapshot and notify desktops; send browser and phone notific
 
 **Garage camera: send motion notifications**
 
-Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05 and 23:00.
+Take a garage-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.
 
 - Entity: `script.garagemotion`
 - File: [config/notifications/garage_camera_motion.yaml](../config/notifications/garage_camera_motion.yaml)

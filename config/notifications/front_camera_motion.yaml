@@ -1,10 +1,10 @@
 # Stable entity: script.frontmotion
-# Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05 and 23:00.
+# Take a front-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.
 # Keep the time condition after the snapshot and desktop notifications so those actions remain unconditional.
 frontmotion:
   alias: 'Front camera: send motion notifications'
-  description: Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05
-    and 23:00.
+  description: Take a front-camera snapshot and notify desktops; send browser notifications between 09:05 and
+    23:00.
   icon: mdi:cctv
   mode: single
   sequence:
@@ -35,26 +35,11 @@ frontmotion:
     before: '23:00:00'
   - action: script.notify_optional
     data:
-      notify_service: notify.chrome
+      notify_service: html5.send_message
       notify_data:
         message: Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        entity_id: notify.chrome
+        icon: /local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
+        image: /local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
         data:
-          icon: https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
-          image: https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
-          url: https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
-  - action: script.notify_optional
-    data:
-      notify_service: notify.mobile_app_als_iphone2
-      notify_data:
-        message: Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-        data:
-          attachment:
-            content-type: jpeg
-          push:
-            category: camera
-          entity_id: camera.front_camera
-          actions:
-          - action: porch_light_on
-            title: Porch light
-          - action: Dismiss
-            title: Dismiss
+          url: /local/front_camera_alert.jpg?{{ as_timestamp(now()) }}

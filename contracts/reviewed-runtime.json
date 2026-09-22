@@ -11,14 +11,10 @@
         {
           "action": "script.notify_optional",
           "data": {
-            "notify_service": "notify.living_room_tv",
+            "notify_service": "notify.lg_webos_tv_oled77c5pua_dusqljr",
             "notify_data": {
               "data": {
-                "attachment": {
-                  "url": "https://h2.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
-                  "image": "/config/www/front_camera_alert.jpg",
-                  "icon": "/config/www/front_camera_alert.jpg"
-                }
+                "icon": "/config/www/front_camera_alert.jpg"
               },
               "message": "Someone at the Front Camera"
             }
@@ -168,7 +164,7 @@
     },
     "garagemotion": {
       "alias": "Garage camera: send motion notifications",
-      "description": "Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05 and 23:00.",
+      "description": "Take a garage-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.",
       "icon": "mdi:cctv",
       "mode": "single",
       "sequence": [
@@ -215,41 +211,14 @@
         {
           "action": "script.notify_optional",
           "data": {
-            "notify_service": "notify.mobile_app_als_iphone2",
+            "notify_service": "html5.send_message",
             "notify_data": {
               "message": "garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "entity_id": "notify.chrome",
+              "icon": "/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
               "data": {
-                "attachment": {
-                  "content-type": "jpeg"
-                },
-                "push": {
-                  "category": "camera"
-                },
-                "entity_id": "camera.garage_camera",
-                "actions": [
-                  {
-                    "action": "porch_light_on",
-                    "title": "Porch light"
-                  },
-                  {
-                    "action": "Dismiss",
-                    "title": "Dismiss"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        {
-          "action": "script.notify_optional",
-          "data": {
-            "notify_service": "notify.chrome",
-            "notify_data": {
-              "message": "garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
-              "data": {
-                "icon": "https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
-                "image": "https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
-                "url": "https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}"
+                "url": "/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}"
               }
             }
           }
@@ -313,7 +282,7 @@
     },
     "backdoormotion": {
       "alias": "Backdoor: notify and pulse porch light",
-      "description": "Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also notify the phone and run the existing porch-light fade.",
+      "description": "Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repeat the browser notification and run the existing porch-light fade.",
       "icon": "mdi:motion-sensor",
       "mode": "single",
       "sequence": [
@@ -327,13 +296,14 @@
         {
           "action": "script.notify_optional",
           "data": {
-            "notify_service": "notify.chrome",
+            "notify_service": "html5.send_message",
             "notify_data": {
               "message": "backdoor Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "entity_id": "notify.chrome",
+              "icon": "/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
               "data": {
-                "icon": "https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
-                "image": "https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
-                "url": "https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}"
+                "url": "/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}"
               }
             }
           }
@@ -374,37 +344,13 @@
         {
           "action": "script.notify_optional",
           "data": {
-            "notify_service": "notify.mobile_app_als_iphone2",
+            "notify_service": "html5.send_message",
             "notify_data": {
-              "message": "backdoor Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "message": "Backdoor Motion",
+              "entity_id": "notify.chrome",
               "data": {
-                "attachment": {
-                  "content-type": "jpeg"
-                },
-                "push": {
-                  "category": "camera"
-                },
-                "entity_id": "camera.backdoor_camera",
-                "actions": [
-                  {
-                    "action": "porch_light_on",
-                    "title": "Porch light"
-                  },
-                  {
-                    "action": "Dismiss",
-                    "title": "Dismiss"
-                  }
-                ]
+                "url": "/"
               }
-            }
-          }
-        },
-        {
-          "action": "script.notify_optional",
-          "data": {
-            "notify_service": "notify.chrome",
-            "notify_data": {
-              "message": "Backdoor Motion"
             }
           }
         },
@@ -538,7 +484,7 @@
     },
     "frontmotion": {
       "alias": "Front camera: send motion notifications",
-      "description": "Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05 and 23:00.",
+      "description": "Take a front-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.",
       "icon": "mdi:cctv",
       "mode": "single",
       "sequence": [
@@ -585,41 +531,14 @@
         {
           "action": "script.notify_optional",
           "data": {
-            "notify_service": "notify.chrome",
+            "notify_service": "html5.send_message",
             "notify_data": {
               "message": "Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "entity_id": "notify.chrome",
+              "icon": "/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
               "data": {
-                "icon": "https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
-                "image": "https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
-                "url": "https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
-              }
-            }
-          }
-        },
-        {
-          "action": "script.notify_optional",
-          "data": {
-            "notify_service": "notify.mobile_app_als_iphone2",
-            "notify_data": {
-              "message": "Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
-              "data": {
-                "attachment": {
-                  "content-type": "jpeg"
-                },
-                "push": {
-                  "category": "camera"
-                },
-                "entity_id": "camera.front_camera",
-                "actions": [
-                  {
-                    "action": "porch_light_on",
-                    "title": "Porch light"
-                  },
-                  {
-                    "action": "Dismiss",
-                    "title": "Dismiss"
-                  }
-                ]
+                "url": "/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
               }
             }
           }
@@ -628,27 +547,20 @@
     },
     "blinkmotion": {
       "alias": "Front porch: notify and blink switches",
-      "description": "Notify Chrome and Pushbullet, then pulse the two existing front-porch switches with the original three- and two-second delays.",
+      "description": "Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays.",
       "icon": "mdi:motion-sensor",
       "mode": "single",
       "sequence": [
         {
           "action": "script.notify_optional",
           "data": {
-            "notify_service": "notify.chrome",
+            "notify_service": "html5.send_message",
             "notify_data": {
-              "message": "Front Porch Motion"
-            }
-          }
-        },
-        {
-          "action": "script.notify_optional",
-          "data": {
-            "notify_service": "notify.pushbullet",
-            "notify_data": {
-              "title": "Front Porch",
-              "target": "email/californian.tiramisu@gmail.com",
-              "message": "Motion detected"
+              "message": "Front Porch Motion",
+              "entity_id": "notify.chrome",
+              "data": {
+                "url": "/"
+              }
             }
           }
         },

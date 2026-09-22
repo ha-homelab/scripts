@@ -32,7 +32,9 @@ Keep any existing UI-managed `script: !include scripts.yaml` and package scripts
 
 The parent configuration must deploy `packages/runtime_resilience.yaml` and
 `python_scripts/notification_service_available.py` before these callers are reloaded.
-The shared `script.notify_optional` checks the current provider registration on
+Chrome uses `html5.send_message` with the registered `notify.chrome` entity,
+including same-origin picture/click paths. The old iPhone and Pushbullet targets
+are retired. The shared `script.notify_optional` checks the current provider registration on
 **each call**, preserves the original payload, and allows subsequent actions after
 missing providers or delivery failures. It selects no substitute recipients and
 still exposes schema/template errors. MQTT notification scripts queue up to 100

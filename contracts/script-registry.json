@@ -7,7 +7,7 @@
       "file": "config/notifications/backdoor_motion.yaml",
       "alias": "Backdoor: notify and pulse porch light",
       "icon": "mdi:motion-sensor",
-      "description": "Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also notify the phone and run the existing porch-light fade."
+      "description": "Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repeat the browser notification and run the existing porch-light fade."
     },
     "blinkmotion": {
       "entity_id": "script.blinkmotion",
@@ -15,7 +15,7 @@
       "file": "config/notifications/front_porch_motion.yaml",
       "alias": "Front porch: notify and blink switches",
       "icon": "mdi:motion-sensor",
-      "description": "Notify Chrome and Pushbullet, then pulse the two existing front-porch switches with the original three- and two-second delays."
+      "description": "Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays."
     },
     "cast_plex_to_chromecast": {
       "entity_id": "script.cast_plex_to_chromecast",
@@ -55,7 +55,7 @@
       "file": "config/notifications/front_camera_motion.yaml",
       "alias": "Front camera: send motion notifications",
       "icon": "mdi:cctv",
-      "description": "Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05 and 23:00."
+      "description": "Take a front-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00."
     },
     "garagemotion": {
       "entity_id": "script.garagemotion",
@@ -63,7 +63,7 @@
       "file": "config/notifications/garage_camera_motion.yaml",
       "alias": "Garage camera: send motion notifications",
       "icon": "mdi:cctv",
-      "description": "Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05 and 23:00."
+      "description": "Take a garage-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00."
     },
     "kk": {
       "entity_id": "script.kk",
@@ -295,7 +295,7 @@
       "file": "config/television/notify_front_snapshot.yaml",
       "alias": "Living room TV: notify with front-camera snapshot",
       "icon": "mdi:cctv",
-      "description": "Send the existing front-camera notification and attachment data to the living room TV."
+      "description": "Send the front-camera message and snapshot icon through the registered living-room LG TV notifier."
     },
     "tv_pic3": {
       "entity_id": "script.tv_pic3",
