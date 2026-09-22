@@ -151,7 +151,7 @@
       "file": "config/notifications/mqtt_message.yaml",
       "alias": "Notifications: publish retained MQTT message",
       "icon": "mdi:message-text",
-      "description": "Publish the existing JSON-formatted message template to living_room/notifications with retention enabled."
+      "description": "Publish a correctly escaped JSON message to the existing retained MQTT notification topic; queue simultaneous calls."
     },
     "notify_mqtt_log": {
       "entity_id": "script.notify_mqtt_log",
@@ -423,7 +423,7 @@
       "file": "config/media/play_selected_kodi_channel.yaml",
       "alias": "Kodi: play selected channel using legacy lookup",
       "icon": "mdi:television-play",
-      "description": "Use the existing selector-attribute lookup and JSON channel sensor template to request a Kodi channel."
+      "description": "Resolve the selected channel against the JSON channel catalogue; stop without playback if the catalogue is missing or the selection is ambiguous."
     },
     "your_kodi_script": {
       "entity_id": "script.your_kodi_script",
@@ -431,7 +431,7 @@
       "file": "config/media/play_kodi_channel_id.yaml",
       "alias": "Kodi: play supplied channel identifier",
       "icon": "mdi:television-play",
-      "description": "Forward the supplied channelid through the existing legacy template, including its current literal inline comment."
+      "description": "Forward the supplied channel ID unchanged to the existing Kodi player."
     }
   }
 }

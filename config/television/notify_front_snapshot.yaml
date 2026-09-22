@@ -7,11 +7,13 @@ tv_pic2:
   icon: mdi:cctv
   mode: single
   sequence:
-    - data:
+  - action: script.notify_optional
+    data:
+      notify_service: notify.living_room_tv
+      notify_data:
         data:
           attachment:
             url: https://h2.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
             image: /config/www/front_camera_alert.jpg
             icon: /config/www/front_camera_alert.jpg
         message: Someone at the Front Camera
-      service: notify.living_room_tv

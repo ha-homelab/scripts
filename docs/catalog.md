@@ -163,13 +163,13 @@ Send a timestamped message to the Roomba and iMac notification targets.
 
 **Notifications: publish retained MQTT message**
 
-Publish the existing JSON-formatted message template to living_room/notifications with retention enabled.
+Publish a correctly escaped JSON message to living_room/notifications with retention enabled; queue simultaneous calls.
 
 - Entity: `script.notify_mqtt`
 - File: [config/notifications/mqtt_message.yaml](../config/notifications/mqtt_message.yaml)
 - Source file: `scripts/notify_mqtt.yaml`
 - UI fields: `message`
-- Review note: The existing payload interpolates message directly into JSON. Escaping changes require a separate consumer-compatibility review.
+- Review note: Escaping is verified with the real MQTT publish schema; decoded title/message fields and the retained topic are unchanged.
 
 ## `notify_mqtt_log`
 
@@ -198,12 +198,12 @@ Send a timestamped message to the Roomba and iMac targets and create a persisten
 
 **Kodi: play selected channel using legacy lookup**
 
-Use the existing selector-attribute lookup and JSON channel sensor template to request a Kodi channel.
+Read the selector state and request the uniquely matching channel ID from the JSON catalogue.
 
 - Entity: `script.play_kodi_channel`
 - File: [config/media/play_selected_kodi_channel.yaml](../config/media/play_selected_kodi_channel.yaml)
 - Source file: `scripts/your_kodi_script.yaml`
-- Review note: The selector is read with state_attr(..., 'state'), which may be undefined. Preserve it pending validation against the real Kodi caller and sensor.
+- Review note: Missing, malformed or ambiguous catalogues stop before playback. The legacy player and catalogue remain absent and are not remapped by this patch.
 
 ## `playplexplaylist`
 
@@ -566,10 +566,10 @@ Set the existing Al Mini, Echo, and iMac volume levels to 45%, 20%, and 45% resp
 
 **Kodi: play supplied channel identifier**
 
-Forward the supplied channelid through the existing legacy template, including its current literal inline comment.
+Forward only the supplied channelid to the existing Kodi player.
 
 - Entity: `script.your_kodi_script`
 - File: [config/media/play_kodi_channel_id.yaml](../config/media/play_kodi_channel_id.yaml)
 - Source file: `scripts/your_kodi_script.yaml`
 - UI fields: `channelid`
-- Review note: The folded template contains a literal inline comment in the rendered media ID. It is preserved for the baseline review, not silently corrected.
+- Review note: The previous literal inline comment is removed from the media ID; the exact supplied channel ID is verified in isolated HA.

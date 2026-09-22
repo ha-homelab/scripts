@@ -15,21 +15,25 @@ notifymax:
           multiline: true
   mode: single
   sequence:
-    - service: notify.roomba
-      data:
+  - action: script.notify_optional
+    data:
+      notify_service: notify.roomba
+      notify_data:
         title: '{{ message }}'
         message: '{{ message }} {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'
         data:
           displaytime: 20000
           icon: warning
-    - service: notify.imac21
-      data:
+  - action: script.notify_optional
+    data:
+      notify_service: notify.imac21
+      notify_data:
         title: '{{ message }}'
         message: '{{ message }} {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'
         data:
           displaytime: 20000
           icon: warning
-    - service: persistent_notification.create
-      data_template:
-        title: '{{ message }}'
-        message: '{{ message }} {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'
+  - service: persistent_notification.create
+    data_template:
+      title: '{{ message }}'
+      message: '{{ message }} {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'

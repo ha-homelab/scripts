@@ -8,36 +8,44 @@ frontmotion:
   icon: mdi:cctv
   mode: single
   sequence:
-    - data:
-        entity_id: camera.front_camera
-        filename: /config/www/front_camera_alert.jpg
-      service: camera.snapshot
-    - service: notify.roomba
-      data:
+  - data:
+      entity_id: camera.front_camera
+      filename: /config/www/front_camera_alert.jpg
+    service: camera.snapshot
+  - action: script.notify_optional
+    data:
+      notify_service: notify.roomba
+      notify_data:
         title: Front Camera
         message: Motion detected
         data:
           displaytime: 20000
           icon: warning
-    - service: notify.imac21
-      data:
+  - action: script.notify_optional
+    data:
+      notify_service: notify.imac21
+      notify_data:
         title: Front Camera
         message: Motion detected
         data:
           displaytime: 20000
           icon: warning
-    - condition: time
-      after: '9:05:00'
-      before: '23:00:00'
-    - service: notify.chrome
-      data_template:
+  - condition: time
+    after: '9:05:00'
+    before: '23:00:00'
+  - action: script.notify_optional
+    data:
+      notify_service: notify.chrome
+      notify_data:
         message: Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
         data:
           icon: https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
           image: https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
           url: https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
-    - service: notify.mobile_app_als_iphone2
-      data:
+  - action: script.notify_optional
+    data:
+      notify_service: notify.mobile_app_als_iphone2
+      notify_data:
         message: Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
         data:
           attachment:
@@ -46,7 +54,7 @@ frontmotion:
             category: camera
           entity_id: camera.front_camera
           actions:
-            - action: porch_light_on
-              title: Porch light
-            - action: Dismiss
-              title: Dismiss
+          - action: porch_light_on
+            title: Porch light
+          - action: Dismiss
+            title: Dismiss
