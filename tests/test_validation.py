@@ -28,6 +28,20 @@ class RepositoryValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, 'identifiers changed'):
             validate(self.root)
 
+    def test_unreviewed_change_to_reviewed_script_is_rejected(self):
+        path = self.root / 'config/notifications/mqtt_message.yaml'
+        path.write_text(path.read_text().replace('living_room/notifications', 'different/topic'))
+        with self.assertRaisesRegex(ValidationError, 'executable configuration differs'):
+            validate(self.root)
+
+    def test_reviewed_contract_cannot_add_identifiers(self):
+        path = self.root / 'contracts/reviewed-runtime.json'
+        config = json.loads(path.read_text())
+        config['scripts']['unreviewed'] = {'sequence': []}
+        path.write_text(json.dumps(config))
+        with self.assertRaisesRegex(ValidationError, 'unknown script IDs'):
+            validate(self.root)
+
     def test_delay_change_is_rejected(self):
         path = self.root / 'config/lighting/flash_arc_lamp.yaml'
         path.write_text(path.read_text().replace('00:00:10', '00:00:11'))

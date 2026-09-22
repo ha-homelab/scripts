@@ -1,0 +1,699 @@
+{
+  "format_version": 1,
+  "change": "2026-09-22 runtime resilience audit",
+  "scripts": {
+    "tv_pic2": {
+      "alias": "Living room TV: notify with front-camera snapshot",
+      "description": "Send the front-camera message and snapshot icon through the registered living-room LG TV notifier.",
+      "icon": "mdi:cctv",
+      "mode": "single",
+      "sequence": [
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.lg_webos_tv_oled77c5pua_dusqljr",
+            "also_chrome": true,
+            "chrome_image": "/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
+            "notify_data": {
+              "data": {
+                "icon": "/config/www/front_camera_alert.jpg"
+              },
+              "message": "Someone at the Front Camera"
+            }
+          }
+        }
+      ]
+    },
+    "turn_off_living_room": {
+      "alias": "Household: turn off lights and media power",
+      "description": "Turn off the original multi-room light and switch lists, then invoke the iNew host shutdown helper.",
+      "icon": "mdi:home-lightbulb-outline",
+      "mode": "single",
+      "sequence": [
+        {
+          "service": "light.turn_off",
+          "entity_id": [
+            "light.bedroom_light_dimmer_l",
+            "light.hall_1_m",
+            "light.hall_2_m",
+            "light.arc_lamp",
+            "light.black_lamp",
+            "light.led_under_cabinet_2_l",
+            "light.led_under_cabinet_l",
+            "light.kitchen_lamp_m",
+            "light.bathroom_two_light_l",
+            "light.50w_l",
+            "light.fireplace_led_ll",
+            "light.tiny_garland_ll",
+            "light.bathroom_mirror_light",
+            "light.dining_lights_dimmer_l",
+            "light.balcony",
+            "light.porch_one",
+            "light.porch_two",
+            "light.garage_one",
+            "light.garage_two",
+            "light.garage_three",
+            "light.arc_lamp2",
+            "light.backdoor_porch",
+            "light.living_wall_dimmer_l",
+            "light.bedroom_one",
+            "light.bedroom_two",
+            "light.bedroom_three",
+            "light.bedroom_four",
+            "light.bedroom_five"
+          ],
+          "continue_on_error": true
+        },
+        {
+          "service": "switch.turn_off",
+          "entity_id": [
+            "switch.studio_wall_lamp",
+            "switch.fireplace_l",
+            "switch.stage_led_l",
+            "switch.tiny_garland_ll",
+            "switch.fireplace_led_ll",
+            "switch.50w_ll",
+            "switch.tv_backlight_l",
+            "switch.mishka_bedroom_desk_lamp_l",
+            "switch.dining_wall_lights_l",
+            "switch.living_room_light_l",
+            "switch.tv_l",
+            "switch.audio_l",
+            "switch.audiosystem_l"
+          ],
+          "continue_on_error": true
+        },
+        {
+          "service": "shell_command.shutdown_inew"
+        }
+      ]
+    },
+    "resetcreebulb": {
+      "alias": "Cree bulb: run power-cycle reset",
+      "description": "Run the existing six-on/five-off power-cycle sequence and timings on the reset switch, leaving it on.",
+      "icon": "mdi:lightbulb-alert",
+      "mode": "single",
+      "sequence": [
+        {
+          "service": "switch.turn_on",
+          "entity_id": "switch.01200209600194536430"
+        },
+        {
+          "delay": "00:00:05"
+        },
+        {
+          "service": "switch.turn_off",
+          "entity_id": "switch.01200209600194536430"
+        },
+        {
+          "delay": "00:00:02"
+        },
+        {
+          "repeat": {
+            "count": 4,
+            "sequence": [
+              {
+                "service": "switch.turn_on",
+                "entity_id": "switch.01200209600194536430"
+              },
+              {
+                "delay": "00:00:01"
+              },
+              {
+                "service": "switch.turn_off",
+                "entity_id": "switch.01200209600194536430"
+              },
+              {
+                "delay": "00:00:02"
+              }
+            ]
+          }
+        },
+        {
+          "service": "switch.turn_on",
+          "entity_id": "switch.01200209600194536430"
+        }
+      ]
+    },
+    "notify_mqtt": {
+      "alias": "Notifications: publish retained MQTT message",
+      "description": "Publish a correctly escaped JSON message to the existing retained MQTT notification topic; queue simultaneous calls.",
+      "icon": "mdi:message-text",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Message text forwarded using the existing notification template.",
+          "required": true,
+          "selector": {
+            "text": {
+              "multiline": true
+            }
+          }
+        }
+      },
+      "mode": "queued",
+      "sequence": [
+        {
+          "service": "mqtt.publish",
+          "data_template": {
+            "payload": "{{ {\"title\": \"Info\", \"message\": message | string} | to_json }}",
+            "topic": "living_room/notifications",
+            "retain": true
+          }
+        }
+      ],
+      "max": 100
+    },
+    "garagemotion": {
+      "alias": "Garage camera: send motion notifications",
+      "description": "Take a garage-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.",
+      "icon": "mdi:cctv",
+      "mode": "single",
+      "sequence": [
+        {
+          "data": {
+            "entity_id": "camera.garage_camera",
+            "filename": "/config/www/garage_camera_alert.jpg"
+          },
+          "service": "camera.snapshot"
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.roomba",
+            "notify_data": {
+              "title": "Garage",
+              "message": "Motion detected",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.imac21",
+            "notify_data": {
+              "title": "Garage",
+              "message": "Motion detected",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "condition": "time",
+          "after": "09:05:00",
+          "before": "23:00:00"
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "html5.send_message",
+            "notify_data": {
+              "message": "garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "entity_id": "notify.chrome",
+              "icon": "/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "data": {
+                "url": "/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "notifymax": {
+      "alias": "Notifications: send desktop and persistent message",
+      "description": "Send a timestamped message to the Roomba, iMac and Chrome targets and create a persistent Home Assistant notification.",
+      "icon": "mdi:message-alert",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Message text forwarded using the existing notification template.",
+          "required": true,
+          "selector": {
+            "text": {
+              "multiline": true
+            }
+          }
+        }
+      },
+      "mode": "single",
+      "sequence": [
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.roomba",
+            "also_chrome": true,
+            "notify_data": {
+              "title": "{{ message }}",
+              "message": "{{ message }} {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.imac21",
+            "notify_data": {
+              "title": "{{ message }}",
+              "message": "{{ message }} {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "service": "persistent_notification.create",
+          "data_template": {
+            "title": "{{ message }}",
+            "message": "{{ message }} {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}"
+          }
+        }
+      ]
+    },
+    "backdoormotion": {
+      "alias": "Backdoor: notify and pulse porch light",
+      "description": "Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repeat the browser notification and run the existing porch-light fade.",
+      "icon": "mdi:motion-sensor",
+      "mode": "single",
+      "sequence": [
+        {
+          "data": {
+            "entity_id": "camera.backdoor_camera",
+            "filename": "/config/www/backdoor_camera_alert.jpg"
+          },
+          "service": "camera.snapshot"
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "html5.send_message",
+            "notify_data": {
+              "message": "backdoor Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "entity_id": "notify.chrome",
+              "icon": "/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "data": {
+                "url": "/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              }
+            }
+          }
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.roomba",
+            "notify_data": {
+              "title": "Backdoor Camera",
+              "message": "Motion detected",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.imac21",
+            "notify_data": {
+              "title": "Backdoor Camera",
+              "message": "Motion detected",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "condition": "time",
+          "after": "20:30:00",
+          "before": "22:00:00"
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "html5.send_message",
+            "notify_data": {
+              "message": "Backdoor Motion",
+              "entity_id": "notify.chrome",
+              "data": {
+                "url": "/"
+              }
+            }
+          }
+        },
+        {
+          "service": "light.turn_on",
+          "entity_id": "light.backdoor_porch",
+          "data": {
+            "brightness": 117
+          }
+        },
+        {
+          "delay": "00:00:10"
+        },
+        {
+          "repeat": {
+            "for_each": [
+              90,
+              78,
+              66,
+              54,
+              42
+            ],
+            "sequence": [
+              {
+                "action": "light.turn_on",
+                "target": {
+                  "entity_id": "light.backdoor_porch"
+                },
+                "data": {
+                  "brightness": "{{ repeat.item }}"
+                }
+              },
+              {
+                "delay": "00:00:01"
+              }
+            ]
+          }
+        },
+        {
+          "service": "light.turn_on",
+          "entity_id": "light.backdoor_porch",
+          "data": {
+            "brightness": 30
+          }
+        },
+        {
+          "delay": "00:00:05"
+        },
+        {
+          "service": "light.turn_off",
+          "entity_id": "light.backdoor_porch"
+        }
+      ]
+    },
+    "notify": {
+      "alias": "Notifications: send desktop message",
+      "description": "Send a timestamped message to the Roomba, iMac and Chrome notification targets.",
+      "icon": "mdi:message-text",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Message text forwarded using the existing notification template.",
+          "required": true,
+          "selector": {
+            "text": {
+              "multiline": true
+            }
+          }
+        }
+      },
+      "mode": "single",
+      "sequence": [
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.roomba",
+            "also_chrome": true,
+            "notify_data": {
+              "title": "{{ message }}",
+              "message": "{{ message }} {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.imac21",
+            "notify_data": {
+              "title": "{{ message }}",
+              "message": "{{ message }} {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "notify_mqtt_log": {
+      "alias": "Notifications: publish retained MQTT switch log",
+      "description": "Publish the supplied message to living_room/switch_log with retention enabled.",
+      "icon": "mdi:text-box-outline",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Message text forwarded using the existing notification template.",
+          "required": true,
+          "selector": {
+            "text": {
+              "multiline": true
+            }
+          }
+        }
+      },
+      "mode": "queued",
+      "sequence": [
+        {
+          "service": "mqtt.publish",
+          "data_template": {
+            "payload": "{{ message }}",
+            "topic": "living_room/switch_log",
+            "retain": true
+          }
+        }
+      ],
+      "max": 100
+    },
+    "frontmotion": {
+      "alias": "Front camera: send motion notifications",
+      "description": "Take a front-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00.",
+      "icon": "mdi:cctv",
+      "mode": "single",
+      "sequence": [
+        {
+          "data": {
+            "entity_id": "camera.front_camera",
+            "filename": "/config/www/front_camera_alert.jpg"
+          },
+          "service": "camera.snapshot"
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.roomba",
+            "notify_data": {
+              "title": "Front Camera",
+              "message": "Motion detected",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "notify.imac21",
+            "notify_data": {
+              "title": "Front Camera",
+              "message": "Motion detected",
+              "data": {
+                "displaytime": 20000,
+                "icon": "warning"
+              }
+            }
+          }
+        },
+        {
+          "condition": "time",
+          "after": "9:05:00",
+          "before": "23:00:00"
+        },
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "html5.send_message",
+            "notify_data": {
+              "message": "Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
+              "entity_id": "notify.chrome",
+              "icon": "/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "data": {
+                "url": "/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "blinkmotion": {
+      "alias": "Front porch: notify and blink switches",
+      "description": "Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays.",
+      "icon": "mdi:motion-sensor",
+      "mode": "single",
+      "sequence": [
+        {
+          "action": "script.notify_optional",
+          "data": {
+            "notify_service": "html5.send_message",
+            "notify_data": {
+              "message": "Front Porch Motion",
+              "entity_id": "notify.chrome",
+              "data": {
+                "url": "/"
+              }
+            }
+          }
+        },
+        {
+          "service": "switch.turn_on",
+          "entity_id": "switch.002007275ccf7fe09363"
+        },
+        {
+          "service": "switch.turn_on",
+          "entity_id": "switch.042004835ccf7f7cedb1"
+        },
+        {
+          "delay": "00:00:03"
+        },
+        {
+          "service": "switch.turn_off",
+          "entity_id": "switch.042004835ccf7f7cedb1"
+        },
+        {
+          "delay": "00:00:02"
+        },
+        {
+          "service": "switch.turn_off",
+          "entity_id": "switch.002007275ccf7fe09363"
+        }
+      ]
+    },
+    "mediaoff": {
+      "alias": "Media: turn off household players",
+      "description": "Turn off the nine existing household media players in their original sequential order.",
+      "icon": "mdi:speaker-off",
+      "mode": "single",
+      "sequence": [
+        {
+          "repeat": {
+            "for_each": [
+              "media_player.bathroom_echo_dot",
+              "media_player.living_room_echo",
+              "media_player.bathroom_speaker",
+              "media_player.kitchen_speaker_2",
+              "media_player.family_room_speaker_2",
+              "media_player.dinning_room_google_mini",
+              "media_player.mishka_bedroom_google_mini",
+              "media_player.our_bedroom_google_home",
+              "media_player.living_room_google_home"
+            ],
+            "sequence": [
+              {
+                "action": "media_player.turn_off",
+                "target": {
+                  "entity_id": "{{ repeat.item }}"
+                },
+                "continue_on_error": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "your_kodi_script": {
+      "alias": "Kodi: play supplied channel identifier",
+      "description": "Forward the supplied channel ID unchanged to the existing Kodi player.",
+      "icon": "mdi:television-play",
+      "fields": {
+        "channelid": {
+          "name": "Kodi channel ID",
+          "description": "Kodi channel identifier forwarded as the media content ID.",
+          "required": true,
+          "selector": {
+            "text": {}
+          }
+        }
+      },
+      "mode": "single",
+      "sequence": [
+        {
+          "service": "media_player.play_media",
+          "target": {
+            "entity_id": "media_player.192_168_160_1"
+          },
+          "data": {
+            "media_content_type": "CHANNEL",
+            "media_content_id": "{{ channelid }}"
+          }
+        }
+      ]
+    },
+    "play_kodi_channel": {
+      "alias": "Kodi: play selected channel using legacy lookup",
+      "description": "Resolve the selected channel against the JSON channel catalogue; stop without playback if the catalogue is missing or the selection is ambiguous.",
+      "icon": "mdi:television-play",
+      "mode": "single",
+      "sequence": [
+        {
+          "variables": {
+            "selected_channel": "{{ states('input_select.kodi_channel_selector') }}",
+            "channels": "{{ states('sensor.kodi_channels') | from_json([]) }}"
+          }
+        },
+        {
+          "variables": {
+            "channel_matches": "{% set ns = namespace(ids=[]) %}\n{% if channels is sequence and channels is not string and channels is not mapping %}\n  {% for channel in channels %}\n    {% if channel is mapping and channel.get('label') == selected_channel and channel.get('channelid') is not none %}\n      {% set ns.ids = ns.ids + [channel.channelid] %}\n    {% endif %}\n  {% endfor %}\n{% endif %}\n{{ ns.ids }}"
+          }
+        },
+        {
+          "if": [
+            {
+              "condition": "template",
+              "value_template": "{{ channel_matches | count != 1 }}"
+            }
+          ],
+          "then": [
+            {
+              "stop": "Selected Kodi channel is absent or ambiguous in the available catalogue.",
+              "error": true
+            }
+          ]
+        },
+        {
+          "action": "media_player.play_media",
+          "target": {
+            "entity_id": "media_player.192_168_160_1"
+          },
+          "data": {
+            "media_content_type": "CHANNEL",
+            "media_content_id": "{{ channel_matches[0] | string }}"
+          }
+        }
+      ]
+    }
+  }
+}

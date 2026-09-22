@@ -1,28 +1,28 @@
 # Stable entity: script.blinkmotion
-# Notify Chrome and Pushbullet, then pulse the two existing front-porch switches with the original three- and two-second delays.
+# Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays.
 # The switch order and delay intervals are intentional compatibility behavior; this does not restore the previous switch states.
 blinkmotion:
   alias: 'Front porch: notify and blink switches'
-  description: Notify Chrome and Pushbullet, then pulse the two existing front-porch switches with the original
-    three- and two-second delays.
+  description: Notify Chrome, then pulse the two existing front-porch switches with the original three- and
+    two-second delays.
   icon: mdi:motion-sensor
   mode: single
   sequence:
-    - service: notify.chrome
-      data:
+  - action: script.notify_optional
+    data:
+      notify_service: html5.send_message
+      notify_data:
         message: Front Porch Motion
-    - service: notify.pushbullet
-      data:
-        title: Front Porch
-        target: email/californian.tiramisu@gmail.com
-        message: Motion detected
-    - service: switch.turn_on
-      entity_id: switch.002007275ccf7fe09363
-    - service: switch.turn_on
-      entity_id: switch.042004835ccf7f7cedb1
-    - delay: 00:00:03
-    - service: switch.turn_off
-      entity_id: switch.042004835ccf7f7cedb1
-    - delay: 00:00:02
-    - service: switch.turn_off
-      entity_id: switch.002007275ccf7fe09363
+        entity_id: notify.chrome
+        data:
+          url: /
+  - service: switch.turn_on
+    entity_id: switch.002007275ccf7fe09363
+  - service: switch.turn_on
+    entity_id: switch.042004835ccf7f7cedb1
+  - delay: 00:00:03
+  - service: switch.turn_off
+    entity_id: switch.042004835ccf7f7cedb1
+  - delay: 00:00:02
+  - service: switch.turn_off
+    entity_id: switch.002007275ccf7fe09363

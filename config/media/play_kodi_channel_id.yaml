@@ -1,24 +1,20 @@
 # Stable entity: script.your_kodi_script
-# Forward the supplied channelid through the existing legacy template, including its current literal inline comment.
-# The folded template contains a literal inline comment in the rendered media ID. It is preserved for the baseline review, not silently corrected.
 your_kodi_script:
   alias: 'Kodi: play supplied channel identifier'
-  description: Forward the supplied channelid through the existing legacy template, including its current literal
-    inline comment.
+  description: Forward the supplied channel ID unchanged to the existing Kodi player.
   icon: mdi:television-play
   fields:
     channelid:
       name: Kodi channel ID
-      description: Kodi channel identifier passed by the caller; the existing template is preserved exactly.
+      description: Kodi channel identifier forwarded as the media content ID.
       required: true
       selector:
         text: {}
   mode: single
   sequence:
-    - service: media_player.play_media
-      target:
-        entity_id: media_player.192_168_160_1
-      data:
-        media_content_type: CHANNEL
-        media_content_id: |
-          {{ channelid }}  # This is the channelid passed from the automation
+  - service: media_player.play_media
+    target:
+      entity_id: media_player.192_168_160_1
+    data:
+      media_content_type: CHANNEL
+      media_content_id: '{{ channelid }}'

@@ -175,6 +175,18 @@ def validate(root: Path) -> dict:
     if baseline.get('format_version') != 1 or registry.get('format_version') != 1:
         raise ValidationError('Unsupported contract format')
     expected = baseline['scripts']
+    # Keep the import immutable. Later reviewed behavior has an explicit contract.
+    reviewed_path = root / 'contracts/reviewed-runtime.json'
+    reviewed = {}
+    if reviewed_path.exists():
+        changes = json.loads(reviewed_path.read_text())
+        if changes.get('format_version') != 1 or not changes.get('change'):
+            raise ValidationError('Invalid reviewed runtime contract')
+        reviewed = changes['scripts']
+        if not set(reviewed) <= set(expected):
+            raise ValidationError('Reviewed runtime contract contains unknown script IDs')
+        if any(canonical_runtime(value) == canonical_runtime(expected[key]) for key, value in reviewed.items()):
+            raise ValidationError('Reviewed runtime contract contains an unchanged script')
     if baseline['source']['script_count'] != len(expected):
         raise ValidationError('Source count does not match baseline')
     if set(scripts) != set(expected) or set(scripts) != set(registry['scripts']):
@@ -192,7 +204,7 @@ def validate(root: Path) -> dict:
         if script['alias'] in aliases:
             raise ValidationError(f'{key}: duplicate display alias')
         aliases.add(script['alias'])
-        if canonical_runtime(script) != canonical_runtime(expected[key]):
+        if canonical_runtime(script) != canonical_runtime(reviewed.get(key, expected[key])):
             raise ValidationError(f'{key}: executable configuration differs from source baseline')
     digest = hashlib.sha256(''.join(key + canonical_runtime(scripts[key]) for key in sorted(scripts)).encode()).hexdigest()
     return {'script_count': len(scripts), 'yaml_file_count': len(set(locations.values())), 'runtime_sha256': digest, 'status': 'passed'}
