@@ -135,7 +135,7 @@
       "file": "config/notifications/desktop_message.yaml",
       "alias": "Notifications: send desktop message",
       "icon": "mdi:message-text",
-      "description": "Send a timestamped message to the Roomba and iMac notification targets."
+      "description": "Send a timestamped message to the Roomba, iMac and Chrome notification targets."
     },
     "notifymax": {
       "entity_id": "script.notifymax",
@@ -143,7 +143,7 @@
       "file": "config/notifications/persistent_desktop_message.yaml",
       "alias": "Notifications: send desktop and persistent message",
       "icon": "mdi:message-alert",
-      "description": "Send a timestamped message to the Roomba and iMac targets and create a persistent Home Assistant notification."
+      "description": "Send a timestamped message to the Roomba, iMac and Chrome targets and create a persistent Home Assistant notification."
     },
     "notify_mqtt": {
       "entity_id": "script.notify_mqtt",

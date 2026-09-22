@@ -1,8 +1,8 @@
 # Stable entity: script.notify
-# Send a timestamped message to the Roomba and iMac notification targets.
+# Send a timestamped message to the Roomba, iMac and Chrome notification targets.
 notify:
   alias: 'Notifications: send desktop message'
-  description: Send a timestamped message to the Roomba and iMac notification targets.
+  description: Send a timestamped message to the Roomba, iMac and Chrome notification targets.
   icon: mdi:message-text
   fields:
     message:
@@ -17,6 +17,7 @@ notify:
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: true
       notify_data:
         title: '{{ message }}'
         message: '{{ message }} {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'

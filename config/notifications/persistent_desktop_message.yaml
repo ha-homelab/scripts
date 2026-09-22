@@ -1,8 +1,8 @@
 # Stable entity: script.notifymax
-# Send a timestamped message to the Roomba and iMac targets and create a persistent Home Assistant notification.
+# Send a timestamped message to the Roomba, iMac and Chrome targets and create a persistent Home Assistant notification.
 notifymax:
   alias: 'Notifications: send desktop and persistent message'
-  description: Send a timestamped message to the Roomba and iMac targets and create a persistent Home Assistant
+  description: Send a timestamped message to the Roomba, iMac and Chrome targets and create a persistent Home Assistant
     notification.
   icon: mdi:message-alert
   fields:
@@ -18,6 +18,7 @@ notifymax:
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: true
       notify_data:
         title: '{{ message }}'
         message: '{{ message }} {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'
