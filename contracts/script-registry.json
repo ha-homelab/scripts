@@ -7,7 +7,7 @@
       "file": "config/notifications/backdoor_motion.yaml",
       "alias": "Backdoor: notify and pulse porch light",
       "icon": "mdi:motion-sensor",
-      "description": "Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also notify the phone and run the existing porch-light fade."
+      "description": "Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repeat the browser notification and run the existing porch-light fade."
     },
     "blinkmotion": {
       "entity_id": "script.blinkmotion",
@@ -15,7 +15,7 @@
       "file": "config/notifications/front_porch_motion.yaml",
       "alias": "Front porch: notify and blink switches",
       "icon": "mdi:motion-sensor",
-      "description": "Notify Chrome and Pushbullet, then pulse the two existing front-porch switches with the original three- and two-second delays."
+      "description": "Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays."
     },
     "cast_plex_to_chromecast": {
       "entity_id": "script.cast_plex_to_chromecast",
@@ -55,7 +55,7 @@
       "file": "config/notifications/front_camera_motion.yaml",
       "alias": "Front camera: send motion notifications",
       "icon": "mdi:cctv",
-      "description": "Take a front-camera snapshot and notify desktops; send browser and phone notifications between 09:05 and 23:00."
+      "description": "Take a front-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00."
     },
     "garagemotion": {
       "entity_id": "script.garagemotion",
@@ -63,7 +63,7 @@
       "file": "config/notifications/garage_camera_motion.yaml",
       "alias": "Garage camera: send motion notifications",
       "icon": "mdi:cctv",
-      "description": "Take a garage-camera snapshot and notify desktops; send phone and browser notifications between 09:05 and 23:00."
+      "description": "Take a garage-camera snapshot and notify desktops; send browser notifications between 09:05 and 23:00."
     },
     "kk": {
       "entity_id": "script.kk",
@@ -135,7 +135,7 @@
       "file": "config/notifications/desktop_message.yaml",
       "alias": "Notifications: send desktop message",
       "icon": "mdi:message-text",
-      "description": "Send a timestamped message to the Roomba and iMac notification targets."
+      "description": "Send a timestamped message to the Roomba, iMac and Chrome notification targets."
     },
     "notifymax": {
       "entity_id": "script.notifymax",
@@ -143,7 +143,7 @@
       "file": "config/notifications/persistent_desktop_message.yaml",
       "alias": "Notifications: send desktop and persistent message",
       "icon": "mdi:message-alert",
-      "description": "Send a timestamped message to the Roomba and iMac targets and create a persistent Home Assistant notification."
+      "description": "Send a timestamped message to the Roomba, iMac and Chrome targets and create a persistent Home Assistant notification."
     },
     "notify_mqtt": {
       "entity_id": "script.notify_mqtt",
@@ -151,7 +151,7 @@
       "file": "config/notifications/mqtt_message.yaml",
       "alias": "Notifications: publish retained MQTT message",
       "icon": "mdi:message-text",
-      "description": "Publish the existing JSON-formatted message template to living_room/notifications with retention enabled."
+      "description": "Publish a correctly escaped JSON message to the existing retained MQTT notification topic; queue simultaneous calls."
     },
     "notify_mqtt_log": {
       "entity_id": "script.notify_mqtt_log",
@@ -295,7 +295,7 @@
       "file": "config/television/notify_front_snapshot.yaml",
       "alias": "Living room TV: notify with front-camera snapshot",
       "icon": "mdi:cctv",
-      "description": "Send the existing front-camera notification and attachment data to the living room TV."
+      "description": "Send the front-camera message and snapshot icon through the registered living-room LG TV notifier."
     },
     "tv_pic3": {
       "entity_id": "script.tv_pic3",
@@ -423,7 +423,7 @@
       "file": "config/media/play_selected_kodi_channel.yaml",
       "alias": "Kodi: play selected channel using legacy lookup",
       "icon": "mdi:television-play",
-      "description": "Use the existing selector-attribute lookup and JSON channel sensor template to request a Kodi channel."
+      "description": "Resolve the selected channel against the JSON channel catalogue; stop without playback if the catalogue is missing or the selection is ambiguous."
     },
     "your_kodi_script": {
       "entity_id": "script.your_kodi_script",
@@ -431,7 +431,7 @@
       "file": "config/media/play_kodi_channel_id.yaml",
       "alias": "Kodi: play supplied channel identifier",
       "icon": "mdi:television-play",
-      "description": "Forward the supplied channelid through the existing legacy template, including its current literal inline comment."
+      "description": "Forward the supplied channel ID unchanged to the existing Kodi player."
     }
   }
 }

@@ -1,10 +1,8 @@
 # Stable entity: script.notify_mqtt
-# Publish the existing JSON-formatted message template to living_room/notifications with retention enabled.
-# The existing payload interpolates message directly into JSON. Escaping changes require a separate consumer-compatibility review.
 notify_mqtt:
   alias: 'Notifications: publish retained MQTT message'
-  description: Publish the existing JSON-formatted message template to living_room/notifications with retention
-    enabled.
+  description: Publish a correctly escaped JSON message to the existing retained MQTT notification topic; queue
+    simultaneous calls.
   icon: mdi:message-text
   fields:
     message:
@@ -14,10 +12,11 @@ notify_mqtt:
       selector:
         text:
           multiline: true
-  mode: single
+  mode: queued
   sequence:
-    - service: mqtt.publish
-      data_template:
-        payload: '{"title": "Info", "message": "{{ message }}"}'
-        topic: living_room/notifications
-        retain: true
+  - service: mqtt.publish
+    data_template:
+      payload: '{{ {"title": "Info", "message": message | string} | to_json }}'
+      topic: living_room/notifications
+      retain: true
+  max: 100
