@@ -20,8 +20,35 @@ class RepositoryValidationTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def test_current_configuration_preserves_all_54_identifiers(self):
-        self.assertEqual(validate(self.root)['script_count'], 54)
+    def test_current_configuration_preserves_51_active_identifiers(self):
+        self.assertEqual(validate(self.root)['script_count'], 51)
+
+    def test_retired_script_cannot_return_without_reversing_its_retirement(self):
+        registry = json.loads((self.root / 'contracts/script-registry.json').read_text())['scripts']
+        baseline = json.loads((self.root / 'contracts/source-baseline.json').read_text())['scripts']
+        key = 'your_kodi_script'
+        value = dict(baseline[key])
+        value.update({field: registry[key][field] for field in ('alias', 'description', 'icon')})
+        value.setdefault('mode', 'single')
+        (self.root / registry[key]['file']).write_text(json.dumps({key: value}))
+        with self.assertRaisesRegex(ValidationError, 'identifiers changed'):
+            validate(self.root)
+
+    def test_retirement_cannot_name_an_unknown_script(self):
+        path = self.root / 'contracts/reviewed-runtime.json'
+        config = json.loads(path.read_text())
+        config['retired_scripts']['unknown'] = {'date': '2026-09-22', 'reason': 'test'}
+        path.write_text(json.dumps(config))
+        with self.assertRaisesRegex(ValidationError, 'unknown script IDs'):
+            validate(self.root)
+
+    def test_retirement_requires_an_explanation(self):
+        path = self.root / 'contracts/reviewed-runtime.json'
+        config = json.loads(path.read_text())
+        config['retired_scripts']['your_kodi_script']['reason'] = ''
+        path.write_text(json.dumps(config))
+        with self.assertRaisesRegex(ValidationError, 'Retirement needs'):
+            validate(self.root)
 
     def test_deleted_script_is_rejected(self):
         (self.root / 'config/lighting/flash_arc_lamp.yaml').unlink()

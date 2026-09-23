@@ -13,9 +13,9 @@
       "entity_id": "script.blinkmotion",
       "source_file": "scripts/blinkmotion.yaml",
       "file": "config/notifications/front_porch_motion.yaml",
-      "alias": "Front porch: notify and blink switches",
+      "alias": "Front porch: notify about motion",
       "icon": "mdi:motion-sensor",
-      "description": "Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays."
+      "description": "Send the existing Chrome motion notification."
     },
     "cast_plex_to_chromecast": {
       "entity_id": "script.cast_plex_to_chromecast",
@@ -127,7 +127,7 @@
       "file": "config/media/stop_household_players.yaml",
       "alias": "Media: turn off household players",
       "icon": "mdi:speaker-off",
-      "description": "Turn off the nine existing household media players in their original sequential order."
+      "description": "Turn off the eight retained household media players in sequence, continuing when an individual player fails."
     },
     "notify": {
       "entity_id": "script.notify",
@@ -415,7 +415,7 @@
       "file": "config/media/set_household_volume_presets.yaml",
       "alias": "Media: set household volume presets",
       "icon": "mdi:volume-medium",
-      "description": "Set the existing Al Mini, Echo, and iMac volume levels to 45%, 20%, and 45% respectively."
+      "description": "Set the retained Echo volume preset to 20 percent."
     },
     "play_kodi_channel": {
       "entity_id": "script.play_kodi_channel",
