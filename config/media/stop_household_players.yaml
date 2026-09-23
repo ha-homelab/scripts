@@ -1,8 +1,8 @@
 # Stable entity: script.mediaoff
-# Turn off the nine existing household media players in their original sequential order.
 mediaoff:
   alias: 'Media: turn off household players'
-  description: Turn off the nine existing household media players in their original sequential order.
+  description: Turn off the eight retained household media players in sequence, continuing when an individual player
+    fails.
   icon: mdi:speaker-off
   mode: single
   sequence:
@@ -15,7 +15,6 @@ mediaoff:
       - media_player.family_room_speaker_2
       - media_player.dinning_room_google_mini
       - media_player.mishka_bedroom_google_mini
-      - media_player.our_bedroom_google_home
       - media_player.living_room_google_home
       sequence:
       - action: media_player.turn_off
