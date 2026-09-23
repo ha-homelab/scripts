@@ -88,53 +88,6 @@
         }
       ]
     },
-    "resetcreebulb": {
-      "alias": "Cree bulb: run power-cycle reset",
-      "description": "Run the existing six-on/five-off power-cycle sequence and timings on the reset switch, leaving it on.",
-      "icon": "mdi:lightbulb-alert",
-      "mode": "single",
-      "sequence": [
-        {
-          "service": "switch.turn_on",
-          "entity_id": "switch.01200209600194536430"
-        },
-        {
-          "delay": "00:00:05"
-        },
-        {
-          "service": "switch.turn_off",
-          "entity_id": "switch.01200209600194536430"
-        },
-        {
-          "delay": "00:00:02"
-        },
-        {
-          "repeat": {
-            "count": 4,
-            "sequence": [
-              {
-                "service": "switch.turn_on",
-                "entity_id": "switch.01200209600194536430"
-              },
-              {
-                "delay": "00:00:01"
-              },
-              {
-                "service": "switch.turn_off",
-                "entity_id": "switch.01200209600194536430"
-              },
-              {
-                "delay": "00:00:02"
-              }
-            ]
-          }
-        },
-        {
-          "service": "switch.turn_on",
-          "entity_id": "switch.01200209600194536430"
-        }
-      ]
-    },
     "notify_mqtt": {
       "alias": "Notifications: publish retained MQTT message",
       "description": "Publish a correctly escaped JSON message to the existing retained MQTT notification topic; queue simultaneous calls.",
@@ -550,8 +503,8 @@
       ]
     },
     "blinkmotion": {
-      "alias": "Front porch: notify and blink switches",
-      "description": "Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays.",
+      "alias": "Front porch: notify about motion",
+      "description": "Send the existing Chrome motion notification.",
       "icon": "mdi:motion-sensor",
       "mode": "single",
       "sequence": [
@@ -567,34 +520,12 @@
               }
             }
           }
-        },
-        {
-          "service": "switch.turn_on",
-          "entity_id": "switch.002007275ccf7fe09363"
-        },
-        {
-          "service": "switch.turn_on",
-          "entity_id": "switch.042004835ccf7f7cedb1"
-        },
-        {
-          "delay": "00:00:03"
-        },
-        {
-          "service": "switch.turn_off",
-          "entity_id": "switch.042004835ccf7f7cedb1"
-        },
-        {
-          "delay": "00:00:02"
-        },
-        {
-          "service": "switch.turn_off",
-          "entity_id": "switch.002007275ccf7fe09363"
         }
       ]
     },
     "mediaoff": {
       "alias": "Media: turn off household players",
-      "description": "Turn off the nine existing household media players in their original sequential order.",
+      "description": "Turn off the eight retained household media players in sequence, continuing when an individual player fails.",
       "icon": "mdi:speaker-off",
       "mode": "single",
       "sequence": [
@@ -608,7 +539,6 @@
               "media_player.family_room_speaker_2",
               "media_player.dinning_room_google_mini",
               "media_player.mishka_bedroom_google_mini",
-              "media_player.our_bedroom_google_home",
               "media_player.living_room_google_home"
             ],
             "sequence": [
@@ -624,76 +554,34 @@
         }
       ]
     },
-    "your_kodi_script": {
-      "alias": "Kodi: play supplied channel identifier",
-      "description": "Forward the supplied channel ID unchanged to the existing Kodi player.",
-      "icon": "mdi:television-play",
-      "fields": {
-        "channelid": {
-          "name": "Kodi channel ID",
-          "description": "Kodi channel identifier forwarded as the media content ID.",
-          "required": true,
-          "selector": {
-            "text": {}
-          }
-        }
-      },
+    "volume_down": {
+      "alias": "Media: set household volume presets",
+      "description": "Set the retained Echo volume preset to 20 percent.",
+      "icon": "mdi:volume-medium",
       "mode": "single",
       "sequence": [
         {
-          "service": "media_player.play_media",
-          "target": {
-            "entity_id": "media_player.192_168_160_1"
-          },
+          "service": "media_player.volume_set",
           "data": {
-            "media_content_type": "CHANNEL",
-            "media_content_id": "{{ channelid }}"
+            "entity_id": "media_player.household_echo_speaker",
+            "volume_level": 0.2
           }
         }
       ]
-    },
+    }
+  },
+  "retired_scripts": {
     "play_kodi_channel": {
-      "alias": "Kodi: play selected channel using legacy lookup",
-      "description": "Resolve the selected channel against the JSON channel catalogue; stop without playback if the catalogue is missing or the selection is ambiguous.",
-      "icon": "mdi:television-play",
-      "mode": "single",
-      "sequence": [
-        {
-          "variables": {
-            "selected_channel": "{{ states('input_select.kodi_channel_selector') }}",
-            "channels": "{{ states('sensor.kodi_channels') | from_json([]) }}"
-          }
-        },
-        {
-          "variables": {
-            "channel_matches": "{% set ns = namespace(ids=[]) %}\n{% if channels is sequence and channels is not string and channels is not mapping %}\n  {% for channel in channels %}\n    {% if channel is mapping and channel.get('label') == selected_channel and channel.get('channelid') is not none %}\n      {% set ns.ids = ns.ids + [channel.channelid] %}\n    {% endif %}\n  {% endfor %}\n{% endif %}\n{{ ns.ids }}"
-          }
-        },
-        {
-          "if": [
-            {
-              "condition": "template",
-              "value_template": "{{ channel_matches | count != 1 }}"
-            }
-          ],
-          "then": [
-            {
-              "stop": "Selected Kodi channel is absent or ambiguous in the available catalogue.",
-              "error": true
-            }
-          ]
-        },
-        {
-          "action": "media_player.play_media",
-          "target": {
-            "entity_id": "media_player.192_168_160_1"
-          },
-          "data": {
-            "media_content_type": "CHANNEL",
-            "media_content_id": "{{ channel_matches[0] | string }}"
-          }
-        }
-      ]
+      "date": "2026-09-22",
+      "reason": "Owner retired the unsupported Kodi channel selection chain."
+    },
+    "your_kodi_script": {
+      "date": "2026-09-22",
+      "reason": "Owner retired the unsupported Kodi channel selection chain."
+    },
+    "resetcreebulb": {
+      "date": "2026-09-22",
+      "reason": "Owner retired the missing cloud Tuya reset switch."
     }
   }
 }

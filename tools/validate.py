@@ -178,18 +178,26 @@ def validate(root: Path) -> dict:
     # Keep the import immutable. Later reviewed behavior has an explicit contract.
     reviewed_path = root / 'contracts/reviewed-runtime.json'
     reviewed = {}
+    retired = {}
     if reviewed_path.exists():
         changes = json.loads(reviewed_path.read_text())
         if changes.get('format_version') != 1 or not changes.get('change'):
             raise ValidationError('Invalid reviewed runtime contract')
         reviewed = changes['scripts']
+        retired = changes.get('retired_scripts', {})
+        if not set(retired) <= set(expected):
+            raise ValidationError('Retirement contract contains unknown script IDs')
+        if set(retired) & set(reviewed):
+            raise ValidationError('A retired script cannot also have an active runtime contract')
+        if any(not value.get('date') or not value.get('reason') for value in retired.values()):
+            raise ValidationError('Retirement needs a date and reason')
         if not set(reviewed) <= set(expected):
             raise ValidationError('Reviewed runtime contract contains unknown script IDs')
         if any(canonical_runtime(value) == canonical_runtime(expected[key]) for key, value in reviewed.items()):
             raise ValidationError('Reviewed runtime contract contains an unchanged script')
     if baseline['source']['script_count'] != len(expected):
         raise ValidationError('Source count does not match baseline')
-    if set(scripts) != set(expected) or set(scripts) != set(registry['scripts']):
+    if set(registry['scripts']) != set(expected) or set(scripts) != set(expected) - set(retired):
         raise ValidationError('Script identifiers changed relative to the source baseline or registry')
     aliases = set()
     for key, script in scripts.items():

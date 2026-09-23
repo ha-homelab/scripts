@@ -28,14 +28,14 @@ Take a backdoor snapshot and notify desktops; between 20:30 and 22:00, also repe
 
 ## `blinkmotion`
 
-**Front porch: notify and blink switches**
+**Front porch: notify about motion**
 
-Notify Chrome, then pulse the two existing front-porch switches with the original three- and two-second delays.
+Send the existing Chrome motion notification.
 
 - Entity: `script.blinkmotion`
 - File: [config/notifications/front_porch_motion.yaml](../config/notifications/front_porch_motion.yaml)
 - Source file: `scripts/blinkmotion.yaml`
-- Review note: The switch order and delay intervals are intentional compatibility behavior; this does not restore the previous switch states.
+- Review note: Obsolete cloud Tuya switch pulses were removed at the owner's request; this script only delivers the existing browser notification.
 - Not registered in the source service snapshot: `notify.chrome`, `notify.pushbullet`. Keep the script until the owner reviews its callers and device integration.
 
 ## `cast_downstairs_on_kitchen`
@@ -150,7 +150,7 @@ Show the existing webOS confirmation alert whose OK button applies the supplied 
 
 **Media: turn off household players**
 
-Turn off the nine existing household media players in their original sequential order.
+Turn off the eight retained household media players in sequence, continuing when an individual player fails.
 
 - Entity: `script.mediaoff`
 - File: [config/media/stop_household_players.yaml](../config/media/stop_household_players.yaml)
@@ -201,17 +201,6 @@ Send a timestamped message to the Roomba and iMac targets and create a persisten
 - File: [config/notifications/persistent_desktop_message.yaml](../config/notifications/persistent_desktop_message.yaml)
 - Source file: `scripts/notify.yaml`
 - UI fields: `message`
-
-## `play_kodi_channel`
-
-**Kodi: play selected channel using legacy lookup**
-
-Read the selector state and request the uniquely matching channel ID from the JSON catalogue.
-
-- Entity: `script.play_kodi_channel`
-- File: [config/media/play_selected_kodi_channel.yaml](../config/media/play_selected_kodi_channel.yaml)
-- Source file: `scripts/your_kodi_script.yaml`
-- Review note: Missing, malformed or ambiguous catalogues stop before playback. The legacy player and catalogue remain absent and are not remapped by this patch.
 
 ## `playplexplaylist`
 
@@ -323,17 +312,6 @@ Send PowerOn followed by InputCd to the Pioneer AV Receiver through Harmony with
 - Entity: `script.receiver_turn_on`
 - File: [config/receiver/power_on_cd.yaml](../config/receiver/power_on_cd.yaml)
 - Source file: `scripts/receiver_turn_on.yaml`
-
-## `resetcreebulb`
-
-**Cree bulb: run power-cycle reset**
-
-Run the existing six-on/five-off power-cycle sequence and timings on the reset switch, leaving it on.
-
-- Entity: `script.resetcreebulb`
-- File: [config/lighting/reset_cree_bulb.yaml](../config/lighting/reset_cree_bulb.yaml)
-- Source file: `scripts/resetcreebulb.yaml`
-- Review note: This is a device reset sequence, not a normal light toggle. Preserve every transition, delay, and the final on state.
 
 ## `run_playlist_on_plex`
 
@@ -564,20 +542,8 @@ Insert the literal text 123 through the existing webOS input-method command with
 
 **Media: set household volume presets**
 
-Set the existing Al Mini, Echo, and iMac volume levels to 45%, 20%, and 45% respectively.
+Set the retained Echo volume preset to 20 percent.
 
 - Entity: `script.volume_down`
 - File: [config/media/set_household_volume_presets.yaml](../config/media/set_household_volume_presets.yaml)
 - Source file: `scripts/volume_down.yaml`
-
-## `your_kodi_script`
-
-**Kodi: play supplied channel identifier**
-
-Forward only the supplied channelid to the existing Kodi player.
-
-- Entity: `script.your_kodi_script`
-- File: [config/media/play_kodi_channel_id.yaml](../config/media/play_kodi_channel_id.yaml)
-- Source file: `scripts/your_kodi_script.yaml`
-- UI fields: `channelid`
-- Review note: The previous literal inline comment is removed from the media ID; the exact supplied channel ID is verified in isolated HA.
