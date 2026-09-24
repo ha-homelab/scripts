@@ -40,10 +40,9 @@ turn_off_living_room:
     continue_on_error: true
   - service: switch.turn_off
     entity_id:
-    - switch.studio_wall_lamp
+    - switch.studiowalllamp_studio_wall_lamp
     - switch.fireplace_l
     - switch.stage_led_l
-    - switch.tiny_garland_ll
     - switch.fireplace_led_ll
     - switch.50w_ll
     - switch.tv_backlight_l
