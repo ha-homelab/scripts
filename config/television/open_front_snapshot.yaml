@@ -9,7 +9,7 @@ tv_pic:
   sequence:
     - service: webostv.command
       target:
-        entity_id: media_player.living_room_tv
+        entity_id: media_player.living_room_tv_77
       data:
         command: system.launcher/open
         payload:
