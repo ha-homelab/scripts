@@ -50,7 +50,6 @@ turn_off_living_room:
     - switch.mishka_bedroom_desk_lamp_l
     - switch.dining_wall_lights_l
     - switch.living_room_light_l
-    - switch.tv_l
     - switch.audio_l
     - switch.audiosystem_l
     continue_on_error: true
