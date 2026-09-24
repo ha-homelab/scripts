@@ -76,3 +76,12 @@ This validator establishes repository and behavior-contract consistency. It does
 For a metadata cleanup, keep the executable baseline unchanged. A behavior change needs a focused review covering the actual caller, action target, expected before/after result, failure behavior, and rollback. Record approved execution changes in `contracts/reviewed-runtime.json`; preserve the original import baseline. Never regenerate either contract merely to make CI pass.
 
 This is a private operational repository. Credentials belong in the deployment's `secrets.yaml` or existing secret store and are referenced with `!secret`. No live credentials were required for this import, and source scripts and comments were checked against the local secret inventory before committing.
+
+## Camera snapshot recovery
+
+Camera callers now delegate to the root `script.capture_camera_alert` helper,
+which validates a fresh JPEG before replacing the saved image and rotating
+history. Deploy the matching root package/helper with these callers. Existing
+notification guards, destinations and stable entity IDs are retained. See the
+[root runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/camera-snapshot-recovery.md)
+for bootstrap history, source migration, tests and rollback.

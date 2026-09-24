@@ -8,10 +8,9 @@ garagemotion:
   icon: mdi:cctv
   mode: single
   sequence:
-  - data:
-      entity_id: camera.garage_camera
-      filename: /config/www/garage_camera_alert.jpg
-    service: camera.snapshot
+  - action: script.capture_camera_alert
+    data:
+      camera_key: garage
   - action: script.notify_optional
     data:
       notify_service: notify.roomba

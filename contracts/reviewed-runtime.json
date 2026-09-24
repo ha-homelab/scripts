@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch",
+  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch; 2026-09-23 validated camera snapshot capture",
   "scripts": {
     "tv_pic2": {
       "alias": "Living room TV: notify with front-camera snapshot",
@@ -123,11 +123,10 @@
       "mode": "single",
       "sequence": [
         {
+          "action": "script.capture_camera_alert",
           "data": {
-            "entity_id": "camera.garage_camera",
-            "filename": "/config/www/garage_camera_alert.jpg"
-          },
-          "service": "camera.snapshot"
+            "camera_key": "garage"
+          }
         },
         {
           "action": "script.notify_optional",
@@ -242,11 +241,10 @@
       "mode": "single",
       "sequence": [
         {
+          "action": "script.capture_camera_alert",
           "data": {
-            "entity_id": "camera.backdoor_camera",
-            "filename": "/config/www/backdoor_camera_alert.jpg"
-          },
-          "service": "camera.snapshot"
+            "camera_key": "backdoor"
+          }
         },
         {
           "action": "script.notify_optional",
@@ -445,11 +443,10 @@
       "mode": "single",
       "sequence": [
         {
+          "action": "script.capture_camera_alert",
           "data": {
-            "entity_id": "camera.front_camera",
-            "filename": "/config/www/front_camera_alert.jpg"
-          },
-          "service": "camera.snapshot"
+            "camera_key": "front"
+          }
         },
         {
           "action": "script.notify_optional",
