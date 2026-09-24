@@ -8,7 +8,7 @@ tv_type2:
   sequence:
     - service: webostv.command
       target:
-        entity_id: media_player.living_room_tv
+        entity_id: media_player.living_room_tv_77
       data:
         command: com.webos.service.ime/insertText
         payload:
