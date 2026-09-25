@@ -12,8 +12,6 @@ turn_off_living_room:
     - light.bedroom_light_dimmer_l
     - light.hall_1_m
     - light.hall_2_m
-    - light.arc_lamp
-    - light.black_lamp
     - light.led_under_cabinet_2_l
     - light.led_under_cabinet_l
     - light.kitchen_lamp_m
@@ -29,7 +27,6 @@ turn_off_living_room:
     - light.garage_one
     - light.garage_two
     - light.garage_three
-    - light.arc_lamp2
     - light.backdoor_porch
     - light.living_wall_dimmer_l
     - light.bedroom_one
