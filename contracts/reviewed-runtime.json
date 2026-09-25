@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch; 2026-09-23 validated camera snapshot capture; 2026-09-24 confirmed entity references",
+  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch; 2026-09-23 validated camera snapshot capture; 2026-09-24 confirmed entity references; 2026-09-25 owner-retired lights",
   "scripts": {
     "tv_pic2": {
       "alias": "Living room TV: notify with front-camera snapshot",
@@ -36,8 +36,6 @@
             "light.bedroom_light_dimmer_l",
             "light.hall_1_m",
             "light.hall_2_m",
-            "light.arc_lamp",
-            "light.black_lamp",
             "light.led_under_cabinet_2_l",
             "light.led_under_cabinet_l",
             "light.kitchen_lamp_m",
@@ -53,7 +51,6 @@
             "light.garage_one",
             "light.garage_two",
             "light.garage_three",
-            "light.arc_lamp2",
             "light.backdoor_porch",
             "light.living_wall_dimmer_l",
             "light.bedroom_one",
@@ -654,6 +651,10 @@
     "resetcreebulb": {
       "date": "2026-09-22",
       "reason": "Owner retired the missing cloud Tuya reset switch."
+    },
+    "flash": {
+      "date": "2026-09-25",
+      "reason": "Owner retired the arc lamp; the flash script controls only that light."
     }
   }
 }

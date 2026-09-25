@@ -2,7 +2,7 @@
 
 Reviewed, versioned YAML scripts for the `ha-homelab` Home Assistant installation. The initial migration preserves the 54 scripts loaded from `/config/scripts` on Home Assistant 2026.9.1.
 
-There are now **51 active folder scripts**. The owner retired the two unsupported
+There are now **50 active folder scripts**. The owner retired the two unsupported
 Kodi channel scripts and the Cree power-cycle script on 2026-09-22. Their IDs
 remain in the immutable import and registry, with explicit reasons in the
 `retired_scripts` contract; they are absent from the deployable `config/` tree.
@@ -29,7 +29,7 @@ The parent configuration repository owns deployment and includes the deployed fo
 script manual: !include_dir_merge_named scripts
 ```
 
-Keep any existing UI-managed `script: !include scripts.yaml` and package scripts alongside this include. The folder's 51 scripts are only part of the live script inventory. Avoid defining any of their object keys a second time in another source.
+Keep any existing UI-managed `script: !include scripts.yaml` and package scripts alongside this include. The folder's 50 scripts are only part of the live script inventory. Avoid defining any of their object keys a second time in another source.
 
 `script.backdoormotion`, `script.kk`, and all other existing identifiers remain unchanged. Friendly aliases describe actual behavior; they do not rename script calls. Do not add automation-style `id` or unsupported `unique_id` options to these script definitions. Home Assistant uses each script's mapping key as its identifier. See the official [script configuration](https://www.home-assistant.io/integrations/script/) and [directory includes](https://www.home-assistant.io/docs/configuration/splitting_configuration/) documentation.
 
@@ -85,3 +85,6 @@ history. Deploy the matching root package/helper with these callers. Existing
 notification guards, destinations and stable entity IDs are retained. See the
 [root runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/camera-snapshot-recovery.md)
 for bootstrap history, source migration, tests and rollback.
+
+On 2026-09-25 the owner retired the arc/black lamps: `script.flash` is removed,
+and the household shutdown list omits only the retired light targets.
