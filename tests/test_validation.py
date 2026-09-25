@@ -20,8 +20,8 @@ class RepositoryValidationTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def test_current_configuration_preserves_51_active_identifiers(self):
-        self.assertEqual(validate(self.root)['script_count'], 51)
+    def test_current_configuration_preserves_50_active_identifiers(self):
+        self.assertEqual(validate(self.root)['script_count'], 50)
 
     def test_retired_script_cannot_return_without_reversing_its_retirement(self):
         registry = json.loads((self.root / 'contracts/script-registry.json').read_text())['scripts']
@@ -51,7 +51,7 @@ class RepositoryValidationTests(unittest.TestCase):
             validate(self.root)
 
     def test_deleted_script_is_rejected(self):
-        (self.root / 'config/lighting/flash_arc_lamp.yaml').unlink()
+        (self.root / 'config/notifications/backdoor_motion.yaml').unlink()
         with self.assertRaisesRegex(ValidationError, 'identifiers changed'):
             validate(self.root)
 
@@ -70,13 +70,13 @@ class RepositoryValidationTests(unittest.TestCase):
             validate(self.root)
 
     def test_delay_change_is_rejected(self):
-        path = self.root / 'config/lighting/flash_arc_lamp.yaml'
+        path = self.root / 'config/notifications/backdoor_motion.yaml'
         path.write_text(path.read_text().replace('00:00:10', '00:00:11'))
         with self.assertRaisesRegex(ValidationError, 'executable configuration differs'):
             validate(self.root)
 
     def test_duplicate_script_across_files_is_rejected(self):
-        shutil.copy(self.root / 'config/lighting/flash_arc_lamp.yaml', self.root / 'config/duplicate.yaml')
+        shutil.copy(self.root / 'config/notifications/backdoor_motion.yaml', self.root / 'config/duplicate.yaml')
         with self.assertRaisesRegex(ValidationError, 'Duplicate script key'):
             read_scripts(self.root)
 
@@ -87,8 +87,8 @@ class RepositoryValidationTests(unittest.TestCase):
             load_yaml(path)
 
     def test_unsupported_script_unique_id_is_rejected(self):
-        path = self.root / 'config/lighting/flash_arc_lamp.yaml'
-        path.write_text(path.read_text().replace('flash:\n', 'flash:\n  unique_id: flash\n'))
+        path = self.root / 'config/notifications/backdoor_motion.yaml'
+        path.write_text(path.read_text().replace('backdoormotion:\n', 'backdoormotion:\n  unique_id: backdoormotion\n'))
         with self.assertRaisesRegex(ValidationError, 'unsupported script options'):
             read_scripts(self.root)
 
