@@ -1,9 +1,8 @@
 # Stable entity: script.tv_pic
-# Open the existing h2-hosted front-camera snapshot URL with the webOS launcher.
-# The h2 snapshot hostname is retained from the live configuration; changing it needs endpoint verification.
+# Open the front-camera snapshot through Home Assistant's h7 public origin.
 tv_pic:
   alias: 'Living room TV: open front-camera snapshot'
-  description: Open the existing h2-hosted front-camera snapshot URL with the webOS launcher.
+  description: Open the h7-hosted front-camera snapshot URL with the webOS launcher.
   icon: mdi:cctv
   mode: single
   sequence:
@@ -13,4 +12,4 @@ tv_pic:
       data:
         command: system.launcher/open
         payload:
-          target: https://legacy-ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}
+          target: https://ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}

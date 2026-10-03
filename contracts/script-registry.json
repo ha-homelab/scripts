@@ -287,7 +287,7 @@
       "file": "config/television/open_front_snapshot.yaml",
       "alias": "Living room TV: open front-camera snapshot",
       "icon": "mdi:cctv",
-      "description": "Open the existing h2-hosted front-camera snapshot URL with the webOS launcher."
+      "description": "Open the h7-hosted front-camera snapshot URL with the webOS launcher."
     },
     "tv_pic2": {
       "entity_id": "script.tv_pic2",
