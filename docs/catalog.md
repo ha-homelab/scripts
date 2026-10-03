@@ -448,7 +448,7 @@ Send the webOS screen-on command to the living room 77-inch TV.
 
 **Living room TV: open front-camera snapshot**
 
-Open the existing h2-hosted front-camera snapshot URL with the webOS launcher.
+Open the h7-hosted front-camera snapshot URL with the webOS launcher.
 
 - Entity: `script.tv_pic`
 - File: [config/television/open_front_snapshot.yaml](../config/television/open_front_snapshot.yaml)
