@@ -42,3 +42,13 @@ UI fields document only variables already referenced by actions: `message`, `ene
 The initial metadata migration wrote implicit single-run modes explicitly as
 `mode: single`. Subsequent execution changes are recorded separately in
 `contracts/reviewed-runtime.json`; the immutable source contract remains intact.
+
+## Garage light rename (2026-10-07)
+
+Household shutdown now explicitly includes `light.garage_bulb_one` through
+`light.garage_bulb_five`. The first four replace the migrated `light.bedroom_*`
+IDs; the fifth adds the formerly omitted, already-local ZHA bulb. All unrelated
+targets and the later switch/host shutdown actions remain unchanged. Deploy
+with the matching parent group, entity registry rename, dashboard references,
+and automation dependency. See the [garage lighting runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/garage-lighting.md)
+for the mapping, verification and rollback.
