@@ -29,10 +29,11 @@ turn_off_living_room:
     - light.garage_three
     - light.backdoor_porch
     - light.living_wall_dimmer_l
-    - light.bedroom_one
-    - light.bedroom_two
-    - light.bedroom_three
-    - light.bedroom_four
+    - light.garage_bulb_one
+    - light.garage_bulb_two
+    - light.garage_bulb_three
+    - light.garage_bulb_four
+    - light.garage_bulb_five
     - light.bedroom_five
     continue_on_error: true
   - service: switch.turn_off
