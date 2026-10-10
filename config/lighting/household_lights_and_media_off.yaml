@@ -38,7 +38,6 @@ turn_off_living_room:
   - service: switch.turn_off
     entity_id:
     - switch.bath2
-    - switch.studiowalllamp_studio_wall_lamp
     - switch.fireplace_l
     - switch.stage_led_l
     - switch.fireplace_led_ll

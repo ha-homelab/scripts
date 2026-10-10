@@ -93,3 +93,11 @@ for bootstrap history, source migration, tests and rollback.
 
 On 2026-09-25 the owner retired the arc/black lamps: `script.flash` is removed,
 and the household shutdown list omits only the retired light targets.
+
+## Dining Arc lamp role cleanup
+
+The owner moved the ESPHome Studio wall-lamp controller to Dining Arc lamp and
+retired its previous automation role. The household shutdown script removes
+only `switch.studiowalllamp_studio_wall_lamp`; it does not assign that old
+shutdown behavior to `switch.dining_arc_lamp`. All remaining lighting targets,
+media power controls, error handling, and the iNew shutdown call are preserved.
