@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch; 2026-09-23 validated camera snapshot capture; 2026-09-24 confirmed entity references; 2026-09-25 owner-retired lights; 2026-10-02 owner moved the Home Assistant public origin from h2 to h7; 2026-10-07 owner renamed five ZHA garage bulbs and included the fifth in household shutdown",
+  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch; 2026-09-23 validated camera snapshot capture; 2026-09-24 confirmed entity references; 2026-09-25 owner-retired lights; 2026-10-02 owner moved the Home Assistant public origin from h2 to h7; 2026-10-07 owner renamed five ZHA garage bulbs and included the fifth in household shutdown; 2026-10-10 Bath2 migrated from the old Tuya light to the ESPHome relay",
   "scripts": {
     "tv_pic2": {
       "alias": "Living room TV: notify with front-camera snapshot",
@@ -39,7 +39,6 @@
             "light.led_under_cabinet_2_l",
             "light.led_under_cabinet_l",
             "light.kitchen_lamp_m",
-            "light.bathroom_two_light_l",
             "light.50w_l",
             "light.fireplace_led_ll",
             "light.tiny_garland_ll",
@@ -65,6 +64,7 @@
         {
           "service": "switch.turn_off",
           "entity_id": [
+            "switch.bath2",
             "switch.studiowalllamp_studio_wall_lamp",
             "switch.fireplace_l",
             "switch.stage_led_l",

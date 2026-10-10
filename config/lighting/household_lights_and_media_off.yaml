@@ -15,7 +15,6 @@ turn_off_living_room:
     - light.led_under_cabinet_2_l
     - light.led_under_cabinet_l
     - light.kitchen_lamp_m
-    - light.bathroom_two_light_l
     - light.50w_l
     - light.fireplace_led_ll
     - light.tiny_garland_ll
@@ -38,6 +37,7 @@ turn_off_living_room:
     continue_on_error: true
   - service: switch.turn_off
     entity_id:
+    - switch.bath2
     - switch.studiowalllamp_studio_wall_lamp
     - switch.fireplace_l
     - switch.stage_led_l
