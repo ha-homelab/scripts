@@ -1,5 +1,10 @@
 # Home Assistant scripts
 
+Bath2 is controlled through the ESPHome relay `switch.bath2`. The household
+shutdown script includes it in the switch shutdown action. The retained Tuya
+light `light.bath2_old` is excluded from routine shutdown targets; other lights,
+media power targets, and the final host shutdown action are unchanged.
+
 Reviewed, versioned YAML scripts for the `ha-homelab` Home Assistant installation. The initial migration preserves the 54 scripts loaded from `/config/scripts` on Home Assistant 2026.9.1.
 
 There are now **50 active folder scripts**. The owner retired the two unsupported
