@@ -1,6 +1,3 @@
-# Stable entity: script.turn_off_living_room
-# Turn off the original multi-room light and switch lists, then invoke the iNew host shutdown helper.
-# Despite the stable legacy key, this affects multiple rooms and shuts down iNew. Do not narrow the targets as a naming cleanup.
 turn_off_living_room:
   alias: 'Household: turn off lights and media power'
   description: Turn off the original multi-room light and switch lists, then invoke the iNew host shutdown helper.
@@ -39,8 +36,6 @@ turn_off_living_room:
   - service: switch.turn_off
     entity_id:
     - switch.bath2
-    - switch.fireplace_l
-    - switch.stage_led_l
     - switch.fireplace_led_ll
     - switch.50w_ll
     - switch.tv_backlight_l
