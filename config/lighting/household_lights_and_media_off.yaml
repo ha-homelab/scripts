@@ -7,13 +7,14 @@ turn_off_living_room:
   icon: mdi:home-lightbulb-outline
   mode: single
   sequence:
-  - service: light.turn_off
+  - service: homeassistant.turn_off
     entity_id:
     - light.bedroom_light_dimmer_l
+    - light.bedroom_lamp
     - light.hall_1_m
     - light.hall_2_m
-    - light.led_under_cabinet_2_l
-    - light.led_under_cabinet_l
+    - switch.tea_table
+    - switch.led_under_cabinet
     - light.kitchen_lamp_m
     - light.50w_l
     - light.fireplace_led_ll

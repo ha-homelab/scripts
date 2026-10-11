@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch; 2026-09-23 validated camera snapshot capture; 2026-09-24 confirmed entity references; 2026-09-25 owner-retired lights; 2026-10-02 owner moved the Home Assistant public origin from h2 to h7; 2026-10-07 owner renamed five ZHA garage bulbs and included the fifth in household shutdown; 2026-10-10 Bath2 migrated from the old Tuya light to the ESPHome relay; 2026-10-10 owner retired the former Studio wall-lamp role after moving the controller to Dining Arc lamp; remove only its old household shutdown target",
+  "change": "2026-09-22 runtime resilience audit; 2026-09-23 owner retired the LocalTuya TV power switch; 2026-09-23 validated camera snapshot capture; 2026-09-24 confirmed entity references; 2026-09-25 owner-retired lights; 2026-10-02 owner moved the Home Assistant public origin from h2 to h7; 2026-10-07 owner renamed five ZHA garage bulbs and included the fifth in household shutdown; 2026-10-10 Bath2 migrated from the old Tuya light to the ESPHome relay; 2026-10-10 owner retired the former Studio wall-lamp role after moving the controller to Dining Arc lamp; remove only its old household shutdown target; 2026-10-10 Kitchen ESPHome migration: retain both lighting targets using their switch entities and generic homeassistant.turn_off for the mixed list; preserve the remaining sequence. 2026-10-10: add the relocated Matter Bedroom Lamp to household shutdown; preserve every other target and the iNew shutdown helper.",
   "scripts": {
     "tv_pic2": {
       "alias": "Living room TV: notify with front-camera snapshot",
@@ -31,13 +31,14 @@
       "mode": "single",
       "sequence": [
         {
-          "service": "light.turn_off",
+          "service": "homeassistant.turn_off",
           "entity_id": [
             "light.bedroom_light_dimmer_l",
+            "light.bedroom_lamp",
             "light.hall_1_m",
             "light.hall_2_m",
-            "light.led_under_cabinet_2_l",
-            "light.led_under_cabinet_l",
+            "switch.tea_table",
+            "switch.led_under_cabinet",
             "light.kitchen_lamp_m",
             "light.50w_l",
             "light.fireplace_led_ll",
