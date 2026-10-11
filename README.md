@@ -1,5 +1,14 @@
 # Home Assistant scripts
 
+The second KMC strip's former Audio output now serves **Living lamp**. Household
+shutdown follows it through `switch.living_lamp`; the retired `switch.audio_l`
+ID is absent from active scripts. The first KMC's former Fireplace and Stage LED
+targets are removed because that strip now supplies water equipment and
+Laundry. Neither their old IDs nor replacement power controls belong in the
+household lighting shutdown. Other targets, error continuation and the final
+iNew shutdown call remain unchanged. The former standalone Living lamp
+plug is retained as Switch02 and is not substituted into this logical role.
+
 Bath2 is controlled through the ESPHome relay `switch.bath2`. The household
 shutdown script includes it in the switch shutdown action. The retained Tuya
 light `light.bath2_old` is excluded from routine shutdown targets; other lights,
