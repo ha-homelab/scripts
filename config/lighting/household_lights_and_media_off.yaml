@@ -13,9 +13,7 @@ turn_off_living_room:
     - switch.tea_table
     - switch.led_under_cabinet
     - light.kitchen_lamp_m
-    - light.50w_l
     - light.fireplace_led_ll
-    - light.tiny_garland_ll
     - light.bathroom_mirror_light
     - light.dining_lights_dimmer_l
     - light.balcony
@@ -37,7 +35,6 @@ turn_off_living_room:
     entity_id:
     - switch.bath2
     - switch.fireplace_led_ll
-    - switch.50w_ll
     - switch.tv_backlight_l
     - switch.mishka_bedroom_desk_lamp_l
     - switch.dining_wall_lights_l
