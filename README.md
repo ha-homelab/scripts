@@ -27,7 +27,7 @@ Every script has an English display name, a description, an icon, an explicit ex
 
 - `config/`: deployable YAML, grouped by purpose. Each file defines one script.
 - `contracts/script-registry.json`: stable entity identifiers, file locations, and display metadata.
-- `contracts/source-baseline.json`: immutable, credential-reviewed original source.
+- `contracts/source-baseline.json`: original behavior contract with installation URLs and the retired personal notification recipient replaced by examples; see [installation inputs](docs/installation-inputs.md).
 - `contracts/reviewed-runtime.json`: reviewed execution changes, with stable identifiers still enforced.
 - [Script catalog](docs/catalog.md): purpose, parameters, source file, and review findings for every script.
 - [Operations guide](docs/operations.md): validation, integration, deployment, and rollback boundaries.
