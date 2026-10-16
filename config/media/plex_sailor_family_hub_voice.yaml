@@ -9,6 +9,6 @@ run_playlist_on_plex_hub:
     - service: media_player.play_media
       metadata: {}
       data:
-        entity_id: media_player.vitaly_s_family_hub
+        entity_id: media_player.household_family_display
         media_content_id: alexa, ask plex to play sailor went to sea sea sea by caboomers
         media_content_type: custom

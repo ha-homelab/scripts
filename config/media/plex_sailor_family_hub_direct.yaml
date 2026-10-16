@@ -13,4 +13,4 @@ run_playlist_on_plex_hubold:
         media_content_id: 'plex://{"library_name": "Music", "artist_name": "Caboomers", "track_name": "Sailor went
           to Sea Sea Sea", "shuffle": "1"}'
       target:
-        entity_id: media_player.vitaly_s_family_hub
+        entity_id: media_player.household_family_display

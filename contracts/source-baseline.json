@@ -988,7 +988,7 @@
           "service": "media_player.play_media",
           "metadata": {},
           "data": {
-            "entity_id": "media_player.vitaly_s_family_hub",
+            "entity_id": "media_player.household_family_display",
             "media_content_id": "alexa, ask plex to play sailor went to sea sea sea by caboomers",
             "media_content_type": "custom"
           }
@@ -1006,7 +1006,7 @@
             "media_content_id": "plex://{\"library_name\": \"Music\", \"artist_name\": \"Caboomers\", \"track_name\": \"Sailor went to Sea Sea Sea\", \"shuffle\": \"1\"}"
           },
           "target": {
-            "entity_id": "media_player.vitaly_s_family_hub"
+            "entity_id": "media_player.household_family_display"
           }
         }
       ],
@@ -1184,7 +1184,7 @@
         {
           "service": "media_player.volume_set",
           "data": {
-            "entity_id": "media_player.vitaly_s_echo",
+            "entity_id": "media_player.household_echo_speaker",
             "volume_level": 0.2
           }
         },

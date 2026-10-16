@@ -124,3 +124,14 @@ runner registration or runner group: a fork can change workflow labels, so an
 `if` guard alone is not a runner access boundary. This preparation does not
 publish the repository or sanitize household configuration, history or GitHub
 metadata; those require separate review before publication.
+
+## Private identity restoration before adoption
+
+The household device references in this source are generic identifiers. An
+existing installation must keep its current source pin until its independently
+reviewed identity profile and original contracts restore the approved device
+references. Use the private build's pinned identity projection and protected
+overrides, then check the complete assembled file inventory, exact runtime bytes
+and runtime export. Do not copy this `config/` tree over an installation, rename
+installed entities, or regenerate contracts to silence a mismatch. This source
+preparation does not update consumer pins or deploy configuration.

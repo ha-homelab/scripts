@@ -7,5 +7,5 @@ volume_down:
   sequence:
   - service: media_player.volume_set
     data:
-      entity_id: media_player.vitaly_s_echo
+      entity_id: media_player.household_echo_speaker
       volume_level: 0.2
