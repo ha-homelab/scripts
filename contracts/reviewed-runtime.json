@@ -580,7 +580,7 @@
     },
     "tv_pic": {
       "alias": "Living room TV: open front-camera snapshot",
-      "description": "Open the h7-hosted front-camera snapshot URL with the webOS launcher.",
+      "description": "Open the front-camera snapshot URL with the webOS launcher.",
       "icon": "mdi:cctv",
       "mode": "single",
       "sequence": [
@@ -592,7 +592,7 @@
           "data": {
             "command": "system.launcher/open",
             "payload": {
-              "target": "https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              "target": "{{ states('input_text.base_url') }}/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
             }
           }
         }
@@ -628,7 +628,7 @@
             "entity_id": "media_player.living_room_tv_77"
           },
           "data": {
-            "media_content_id": "\u0420\u0415\u041d",
+            "media_content_id": "РЕН",
             "media_content_type": "channel"
           }
         }

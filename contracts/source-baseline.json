@@ -21,9 +21,9 @@
           "data_template": {
             "message": "backdoor Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
             "data": {
-              "icon": "https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
-              "image": "https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
-              "url": "https://h7.2560801.xyz/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              "icon": "https://ha.example.invalid/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "https://ha.example.invalid/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "url": "https://ha.example.invalid/local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}"
             }
           }
         },
@@ -173,7 +173,7 @@
           "service": "notify.pushbullet",
           "data": {
             "title": "Front Porch",
-            "target": "email/californian.tiramisu@gmail.com",
+            "target": "email/recipient@example.invalid",
             "message": "Motion detected"
           }
         },
@@ -298,9 +298,9 @@
           "data_template": {
             "message": "Front Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
             "data": {
-              "icon": "https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
-              "image": "https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
-              "url": "https://h7.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              "icon": "https://ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "https://ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "url": "https://ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
             }
           }
         },
@@ -397,9 +397,9 @@
           "data_template": {
             "message": "garage Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}",
             "data": {
-              "icon": "https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
-              "image": "https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
-              "url": "https://h7.2560801.xyz/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              "icon": "https://ha.example.invalid/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "image": "https://ha.example.invalid/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}",
+              "url": "https://ha.example.invalid/local/garage_camera_alert.jpg?{{ as_timestamp(now()) }}"
             }
           }
         }
@@ -834,7 +834,7 @@
           "data": {
             "command": "system.launcher/open",
             "payload": {
-              "target": "https://h2.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
+              "target": "https://legacy-ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}"
             }
           }
         }
@@ -846,7 +846,7 @@
           "data": {
             "data": {
               "attachment": {
-                "url": "https://h2.2560801.xyz/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
+                "url": "https://legacy-ha.example.invalid/local/front_camera_alert.jpg?{{ as_timestamp(now()) }}",
                 "image": "/config/www/front_camera_alert.jpg",
                 "icon": "/config/www/front_camera_alert.jpg"
               }
