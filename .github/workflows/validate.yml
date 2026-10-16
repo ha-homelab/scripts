@@ -17,8 +17,8 @@ jobs:
   validate:
     name: Validate YAML and behavior contracts
     if: >-
-      github.event.repository.private && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: [self-hosted, Linux, k3s, ha-homelab, private-ci]
+      !github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ${{ fromJSON(github.event.repository.private && '["self-hosted","Linux","k3s","ha-homelab","private-ci"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 30
     steps:
       - name: Check out repository
