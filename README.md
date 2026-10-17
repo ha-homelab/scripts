@@ -17,7 +17,8 @@ media power targets, and the final host shutdown action are unchanged.
 Reviewed, versioned YAML scripts for the `ha-homelab` Home Assistant installation. The initial migration preserves the 54 scripts loaded from `/config/scripts` on Home Assistant 2026.9.1.
 
 There are now **50 active folder scripts**. The owner retired the two unsupported
-Kodi channel scripts and the Cree power-cycle script on 2026-09-22. Their IDs
+Kodi channel scripts and the Cree power-cycle script on 2026-09-22, followed by
+the arc-lamp flash script on 2026-09-25. Their IDs
 remain in the immutable import and registry, with explicit reasons in the
 `retired_scripts` contract; they are absent from the deployable `config/` tree.
 
