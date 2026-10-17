@@ -12,7 +12,22 @@ current delivery status.
 
 ## Scope
 
-The source folder contains 54 scripts; the live instance also has scripts from other configuration sources. This repository does not replace those other sources.
+The deployable `config/` folder contains **50 active scripts**. The immutable
+import and registry retain 54 identities, including the four reviewed
+retirements below. The live instance also has scripts from other configuration
+sources; this repository does not replace those sources.
+
+### Retired identities
+
+These scripts are absent from `config/` and must not be restored just to match
+the original import count. The dates and reasons are recorded in
+[`contracts/reviewed-runtime.json`](../contracts/reviewed-runtime.json).
+
+- `play_kodi_channel` and `your_kodi_script`: the unsupported Kodi channel chain,
+  retired on 2026-09-22.
+- `resetcreebulb`: the missing cloud Tuya reset switch, retired on 2026-09-22.
+- `flash`: the retired arc lamp's ten-second flash, retired on 2026-09-25. Its
+  former source was `scripts/flash.yaml`; there is no active flash YAML file.
 
 ## `backdoormotion`
 
@@ -68,16 +83,6 @@ Stream the garage camera to the Chromecast; the legacy script key still contains
 - File: [config/media/cast_garage_camera.yaml](../config/media/cast_garage_camera.yaml)
 - Source file: `scripts/cast.yaml`
 - Review note: The public script key is retained for callers; the actual source is camera.garage_camera.
-
-## `flash`
-
-**Arc lamp: run ten-second flash**
-
-Turn the arc lamp on, wait ten seconds, then send its existing turn-off command with a short flash.
-
-- Entity: `script.flash`
-- File: [config/lighting/flash_arc_lamp.yaml](../config/lighting/flash_arc_lamp.yaml)
-- Source file: `scripts/flash.yaml`
 
 ## `frontmotion`
 
