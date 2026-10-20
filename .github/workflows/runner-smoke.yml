@@ -8,10 +8,16 @@ on:
         required: true
         default: ci
         options: [ci, automation]
+      hold_seconds:
+        description: Hold a verified worker briefly for scheduler observation
+        type: choice
+        required: false
+        default: '0'
+        options: ['0', '90', '180']
 permissions:
   contents: read
 concurrency:
-  group: runner-smoke
+  group: runner-smoke-${{ inputs.profile }}
   cancel-in-progress: false
 jobs:
   smoke:
@@ -111,6 +117,20 @@ jobs:
               finally:
                   pathlib.Path('runner-smoke.json').write_text(json.dumps(evidence, indent=2) + '\n')
           PYCODE
+      - name: Hold verified worker for scheduler observation
+        if: ${{ success() && inputs.hold_seconds != '0' }}
+        env:
+          SMOKE_HOLD_SECONDS: ${{ inputs.hold_seconds }}
+        run: |
+          case "$SMOKE_HOLD_SECONDS" in
+            0|90|180) ;;
+            *) echo 'Unsupported worker hold duration.' >&2; exit 1 ;;
+          esac
+          printf 'Verified worker hold started at '
+          date -u +'%Y-%m-%dT%H:%M:%SZ'
+          sleep "$SMOKE_HOLD_SECONDS"
+          printf 'Verified worker hold completed at '
+          date -u +'%Y-%m-%dT%H:%M:%SZ'
       - name: Deliver evidence before the ephemeral runner exits
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
