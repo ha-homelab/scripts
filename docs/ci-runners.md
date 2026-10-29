@@ -58,11 +58,32 @@ gh workflow run runner-smoke.yml --repo ha-homelab/scripts --ref main -f profile
 
 An `always()` upload step delivers `runner-smoke-RUN_ID-ATTEMPT/runner-smoke.json`
 with the allocated runner name, run ID, selected mode/profile, tool versions and
-check result; it contains no repository files or environment dump. Download the
+check result; it contains no repository files or environment dump. A following
+step downloads the same run/attempt artifact and verifies its sole member
+byte-for-byte, its SHA256, and its run/profile/result fields before the job succeeds. Download the
 artifact with `gh run download RUN_ID --repo ha-homelab/scripts`. Use the local
 cluster context to observe that exact runner pod disappear after final job
 processing; a successful artifact alone does not prove pod deletion. A hard
 runner/node failure before upload can prevent delivery and must remain a failed
 acceptance result. Keep downloaded evidence local rather than committing it.
 
-Smoke artifacts also record the job UID and kernel, Docker daemon OS and architecture, the pinned container image, enforced container limits, and the container exit code. This allows the external acceptance observer to verify the actual sandbox and bounded Docker execution before confirming pod and runner-registration cleanup.
+Smoke artifacts also record the effective Unix UID and kernel, Docker daemon OS and architecture, the pinned container image, enforced container limits, and the container exit code. This allows the external acceptance observer to verify the actual sandbox and bounded Docker execution before confirming pod and runner-registration cleanup.
+
+
+The smoke requires the digest-pinned test image to be absent from the nested
+Docker daemon initially. It records a cold create with `--pull=missing`, then
+repeats the same bounded container checks with `--pull=never`. Both phases use
+the same verification helper and remove their own containers by immutable ID after
+checking a per-invocation random label, phase, name and image. This also covers
+a successful daemon-side create followed by a client timeout. Preexisting or
+ownership-mismatched containers are preserved and fail the check. An unexpected
+preexisting image or daemon error fails the cold precondition; the workflow
+never clears a shared image cache. Cold create is limited to 180 seconds, warm
+create and other commands to 30 seconds, within the existing 10-minute job limit.
+The receipt includes both phase results and durations.
+
+“Warm” means reuse inside this one temporary runner's nested Docker daemon. It
+does not measure a cold host image import or prove persistence across different
+runners. The default `hold_seconds=0` needs no observation delay. An external
+operator still checks runner/Pod cleanup and binds the artifact ID and digest
+to this exact run before recording profile acceptance.
