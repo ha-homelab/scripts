@@ -23,7 +23,7 @@ turn_off_living_room:
     - light.garage_two
     - light.garage_three
     - light.backdoor_porch
-    - light.living_wall_dimmer_l
+    - switch.living_fireplace
     - light.garage_bulb_one
     - light.garage_bulb_two
     - light.garage_bulb_three
