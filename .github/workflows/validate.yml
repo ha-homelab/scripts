@@ -18,22 +18,21 @@ jobs:
     name: Validate YAML and behavior contracts
     if: >-
       !github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ${{ fromJSON(github.event.repository.private && (vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s') && (vars.CI_RUNNER_LABELS || '["private-runner-not-configured"]') || '["ubuntu-24.04"]') }}
-    timeout-minutes: 30
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.13'
-      - name: Test reviewed merge against the actual default branch
-        run: python3 -I .github/scripts/test_renovate_merge_base.py
-      - name: Install validation dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
-      - name: Check scripts, identifiers, executable behavior, and credential patterns
-        run: python tools/validate.py
-      - name: Verify migration guardrails
-        run: python -m unittest discover -s tests -v
+    # One definition, four providers: the shared ladder runs this suite on
+    # whichever tier can start it, in the order run.cloud -> GitHub-hosted ->
+    # Blacksmith -> self-hosted ARC, so a single run fails over instead of
+    # failing and routine validation stops occupying the single private slot.
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@28ff8fea84401c9b85446eafa3332af1b6d4f7db
+    permissions:
+      contents: read
+      actions: write
+    with:
+      gate-name: Validate YAML and behavior contracts
+      python-version: '3.13'
+      setup-command: |
+        python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      suite-command: |
+        python3 -I .github/scripts/test_renovate_merge_base.py
+        python tools/validate.py
+        python -m unittest discover -s tests -v
+      suite-timeout-minutes: 30
