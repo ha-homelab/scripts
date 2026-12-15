@@ -2,218 +2,31 @@ name: Runner smoke
 on:
   workflow_dispatch:
     inputs:
+      runner-labels:
+        description: JSON array of placement labels; empty follows this repository's CI pool
+        required: false
+        type: string
       profile:
-        description: Repository-scoped runner profile to qualify
+        description: Native runner profile to qualify
         type: choice
         required: true
         default: ci
-        options: [ci, automation]
-      hold_seconds:
-        description: Hold a verified worker briefly for scheduler observation
-        type: choice
+        options: [ci, arm64]
+      pool:
+        description: Explicit pool (github-hosted, arc, broker, cloud) for an unknown label shape
         required: false
-        default: '0'
-        options: ['0', '90', '180']
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: runner-smoke-${{ inputs.profile }}
+  group: runner-smoke
   cancel-in-progress: false
 jobs:
   smoke:
-    if: >-
-      github.event.repository.private && github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' &&
-      contains(fromJSON('["ci","automation"]'), inputs.profile)
-    runs-on: >-
-      ${{ fromJSON((vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s') &&
-      (inputs.profile == 'automation' && (vars.CI_RUNNER_AUTOMATION_LABELS || '[]') ||
-      (vars.CI_RUNNER_LABELS || '[]')) || '["ubuntu-latest"]') }}
-    timeout-minutes: 10
-    steps:
-      - name: Verify isolated runner and record non-sensitive evidence
-        env:
-          RUNNER_MODE: ${{ vars.CI_RUNNER_MODE }}
-          SMOKE_PROFILE: ${{ inputs.profile }}
-          RUNNER_DISPLAY_NAME: ${{ runner.name }}
-        run: |
-          python3 - <<'PYCODE'
-          import json, os, pathlib, platform, re, subprocess, time, uuid
-
-          def output(argv, timeout=30):
-              return subprocess.check_output(argv, text=True, timeout=timeout).strip()
-
-          mode = os.environ.get('RUNNER_MODE') or 'github'
-          image = 'docker.io/library/busybox:1.37.0@sha256:bdf57e528e45e4433820e045b29b4597825a1c9e38353532d90a01445013f82e'
-          invocation = uuid.uuid4().hex
-          name = 'runner-smoke-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'] + '-' + invocation
-          evidence = {
-              'run_id': os.environ['GITHUB_RUN_ID'],
-              'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-              'mode': mode,
-              'profile': os.environ['SMOKE_PROFILE'],
-              'runner_name': os.environ['RUNNER_DISPLAY_NAME'],
-              'runner_environment': os.environ.get('RUNNER_ENVIRONMENT', ''),
-              'os': platform.system(),
-              'architecture': platform.machine(),
-              'uid': os.geteuid(),
-              'kernel': platform.release(),
-              'docker_image': image,
-              'passed': False,
-          }
-          def container_metadata(container):
-              inspected = subprocess.run(['docker', 'container', 'inspect', container],
-                                         capture_output=True, text=True, timeout=30)
-              if inspected.returncode == 1 and 'No such container:' in inspected.stderr:
-                  return None
-              if inspected.returncode != 0:
-                  raise RuntimeError('Cannot establish container ownership')
-              entries = json.loads(inspected.stdout)
-              if len(entries) != 1:
-                  raise RuntimeError('Ambiguous container identity')
-              return entries[0]
-
-          def exercise_container(phase, pull_policy, create_timeout):
-              container = name + '-' + phase
-              labels = {'io.victron.runner-smoke.invocation': invocation,
-                        'io.victron.runner-smoke.phase': phase}
-              attempted = False
-              started = time.monotonic()
-              try:
-                  if container_metadata(container) is not None:
-                      raise RuntimeError('Refusing to replace a preexisting container')
-                  attempted = True
-                  output(['docker', 'create', '--name', container, '--pull', pull_policy,
-                          '--label', 'io.victron.runner-smoke.invocation=' + invocation,
-                          '--label', 'io.victron.runner-smoke.phase=' + phase,
-                          '--network', 'none', '--read-only', '--cap-drop', 'ALL',
-                          '--security-opt', 'no-new-privileges', '--cpus', '0.25',
-                          '--memory', '32m', '--pids-limit', '32', image, 'uname', '-m'],
-                         timeout=create_timeout)
-                  config = json.loads(output(['docker', 'inspect', container]))[0]['HostConfig']
-                  keys = ('NanoCpus', 'Memory', 'PidsLimit', 'NetworkMode', 'ReadonlyRootfs', 'CapDrop', 'SecurityOpt')
-                  if not (config.get('NanoCpus') == 250000000 and config.get('Memory') == 33554432 and
-                          config.get('PidsLimit') == 32 and config.get('NetworkMode') == 'none' and
-                          config.get('ReadonlyRootfs') and 'ALL' in config.get('CapDrop', []) and
-                          any(value in ('no-new-privileges', 'no-new-privileges:true') for value in config.get('SecurityOpt', []))):
-                      raise RuntimeError('Bounded Docker configuration did not apply')
-                  architecture = output(['docker', 'start', '--attach', container])
-                  exit_code = output(['docker', 'inspect', '--format', '{{.State.ExitCode}}', container])
-                  if exit_code != '0' or architecture not in ('x86_64', 'amd64'):
-                      raise RuntimeError('Bounded Docker command did not complete natively')
-                  return {'docker_container_limits': {key: config.get(key) for key in keys},
-                          'docker_container_architecture': architecture,
-                          'docker_container_exit_code': exit_code,
-                          'elapsed_seconds': time.monotonic() - started,
-                          'pull_policy': pull_policy}
-              finally:
-                  if attempted:
-                      metadata = container_metadata(container)
-                      if metadata is not None:
-                          actual_labels = metadata.get('Config', {}).get('Labels') or {}
-                          container_id = metadata.get('Id', '')
-                          if not (metadata.get('Name') == '/' + container and
-                                  metadata.get('Config', {}).get('Image') == image and
-                                  all(actual_labels.get(key) == value for key, value in labels.items()) and
-                                  re.fullmatch('[0-9a-f]{64}', container_id)):
-                              raise RuntimeError('Refusing to remove a container with mismatched ownership')
-                          subprocess.run(['docker', 'rm', '-f', container_id], check=True,
-                                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
-
-          try:
-              if mode not in ('github', 'self-hosted', 'k3s'):
-                  raise RuntimeError('Unsupported CI_RUNNER_MODE')
-              if evidence['os'] != 'Linux' or evidence['architecture'] not in ('x86_64', 'amd64'):
-                  raise RuntimeError('Expected native Linux x64 runner')
-              expected_environment = 'github-hosted' if mode == 'github' else 'self-hosted'
-              if evidence['runner_environment'] != expected_environment or not evidence['runner_name']:
-                  raise RuntimeError('Allocated runner does not match the explicit mode')
-              if evidence['uid'] == 0:
-                  raise RuntimeError('Job code must run as a non-root user')
-              if mode != 'github' and '-gvisor' not in evidence['kernel']:
-                  raise RuntimeError('Private x64 profile must use the gVisor sandbox')
-              evidence['node_version'] = output(['node', '--version'])
-              evidence['github_cli_version'] = output(['gh', '--version']).splitlines()[0]
-              info = json.loads(output(['docker', 'info', '--format', '{{json .}}']))
-              evidence['docker_architecture'] = info['Architecture']
-              evidence['docker_os'] = info['OSType']
-              if info['OSType'] != 'linux' or info['Architecture'] not in ('x86_64', 'amd64'):
-                  raise RuntimeError('Docker must use native Linux x64')
-              evidence['docker_server_version'] = info['ServerVersion']
-              cache = subprocess.run(['docker', 'image', 'inspect', image],
-                                     capture_output=True, text=True, timeout=30)
-              if cache.returncode == 0:
-                  raise RuntimeError('Cold Docker image cache is not empty')
-              if cache.returncode != 1 or 'No such image:' not in cache.stderr:
-                  raise RuntimeError('Cannot establish cold Docker image cache')
-              evidence['initial_image_absent'] = True
-              evidence['docker_phases'] = {}
-              evidence['docker_phases']['cold'] = exercise_container('cold', 'missing', 180)
-              evidence['docker_phases']['warm'] = exercise_container('warm', 'never', 30)
-              # Preserve the original top-level result fields for existing observers.
-              for key, value in evidence['docker_phases']['warm'].items():
-                  if key.startswith('docker_container_'):
-                      evidence[key] = value
-              evidence['passed'] = True
-              print('Runner, mode and cold/warm bounded Docker checks passed; uploading evidence.')
-          except Exception as error:
-              evidence['error'] = str(error)
-              raise
-          finally:
-              pathlib.Path('runner-smoke.json').write_text(json.dumps(evidence, indent=2) + '\n')
-          PYCODE
-      - name: Hold verified worker for scheduler observation
-        if: ${{ success() && inputs.hold_seconds != '0' }}
-        env:
-          SMOKE_HOLD_SECONDS: ${{ inputs.hold_seconds }}
-        run: |
-          case "$SMOKE_HOLD_SECONDS" in
-            0|90|180) ;;
-            *) echo 'Unsupported worker hold duration.' >&2; exit 1 ;;
-          esac
-          printf 'Verified worker hold started at '
-          date -u +'%Y-%m-%dT%H:%M:%SZ'
-          sleep "$SMOKE_HOLD_SECONDS"
-          printf 'Verified worker hold completed at '
-          date -u +'%Y-%m-%dT%H:%M:%SZ'
-      - name: Deliver evidence before the ephemeral runner exits
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: runner-smoke-${{ github.run_id }}-${{ github.run_attempt }}
-          path: runner-smoke.json
-          retention-days: 7
-          if-no-files-found: error
-      - name: Download the same run artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: runner-smoke-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/runner-smoke-roundtrip
-      - name: Verify artifact round trip
-        env:
-          SMOKE_PROFILE: ${{ inputs.profile }}
-        run: |
-          python3 - <<'PYCODE'
-          import hashlib, json, os, pathlib
-          original = pathlib.Path('runner-smoke.json').read_bytes()
-          directory = pathlib.Path(os.environ['RUNNER_TEMP']) / 'runner-smoke-roundtrip'
-          entries = list(directory.iterdir())
-          if len(entries) != 1 or entries[0].name != 'runner-smoke.json' or entries[0].is_symlink():
-              raise RuntimeError('Unexpected artifact members')
-          received = entries[0].read_bytes()
-          if original != received:
-              raise RuntimeError('Artifact content changed during upload/download')
-          evidence = json.loads(received)
-          if not (evidence['passed'] is True and evidence['initial_image_absent'] is True and
-                  evidence['run_id'] == os.environ['GITHUB_RUN_ID'] and
-                  evidence['attempt'] == os.environ['GITHUB_RUN_ATTEMPT'] and
-                  evidence['profile'] == os.environ['SMOKE_PROFILE'] and
-                  evidence['runner_environment'] == os.environ['RUNNER_ENVIRONMENT'] and
-                  set(evidence['docker_phases']) == {'cold', 'warm'} and
-                  evidence['docker_phases']['cold']['pull_policy'] == 'missing' and
-                  evidence['docker_phases']['warm']['pull_policy'] == 'never' and
-                  all(phase['docker_container_exit_code'] == '0'
-                      for phase in evidence['docker_phases'].values())):
-              raise RuntimeError('Artifact does not describe this successful cold/warm run')
-          print('PASS: artifact round trip sha256=' + hashlib.sha256(received).hexdigest())
-          PYCODE
+    name: Prove the pool this run landed on
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-smoke.yml@d75879d5528b2e83295778e858e64c29e4bde812
+    with:
+      runner-labels: ${{ inputs.runner-labels }}
+      profile: ${{ inputs.profile }}
+      pool: ${{ inputs.pool }}
+      requires-docker: false
