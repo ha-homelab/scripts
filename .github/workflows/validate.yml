@@ -22,7 +22,7 @@ jobs:
     # whichever tier can start it, in the order run.cloud -> GitHub-hosted ->
     # Blacksmith -> self-hosted ARC, so a single run fails over instead of
     # failing and routine validation stops occupying the single private slot.
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@32127949eec3b9b6505d25c8674c9aeefd927a63
+    uses: ./.github/workflows/toolkit-runner-ladder-32127949eec3b9b6505d25c8674c9aeefd927a63.yml
     permissions:
       contents: read
       actions: write
