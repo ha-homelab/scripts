@@ -22,7 +22,7 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/toolkit-auto-approve-reusable-fb3079095ed6bd29b80a24247c3aca898e0325ba.yml                                                                                                                                                                          # main
     with:
-      runner-labels: ${{ (vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s') && (vars.CI_RUNNER_AUTOMATION_LABELS || '["private-runner-not-configured"]') || '["private-runner-not-configured"]' }}
+      runner-labels: ${{ github.event.repository.private && (vars.CI_RUNNER_AUTOMATION_LABELS || '["private-runner-not-configured"]') || '["ubuntu-latest"]' }}
     secrets:
       BOT_PAT: ${{ secrets.BOT_PAT }}
       APPROVAL_PAT: ${{ secrets.APPROVAL_PAT }}
