@@ -4,10 +4,10 @@
   "revision": "231c9f825ac74e1969c5b651a0e6bf4cdb7fa4de",
   "channel": "stable",
   "files": {
-    ".github/workflows/quality-gate.yml": "691c776ede75968a2616fa63a4b5b7aab7b5877ebca3ddafe3cbae7a670a1354",
+    ".github/workflows/quality-gate.yml": "1058e009a2e555d49060b8351b58117fad1232e09036ab617212205409695300",
     ".github/workflows/toolkit-drift.yml": "61cf33974b49e4890583695393371ab90285fa5073e45d8dd4bf12688336f8d9",
     ".sonarcloud.properties": "0f0f968ce981b2ce3b5c050472e4120fb0e49fe5e8f0954318a46c3e86eecace",
-    "docs/release-workflow.md": "4f934dd13269cf07345874254d978404bdd5ac49dc3dc6ad8819ea46f40b212d",
+    "docs/release-workflow.md": "c1670a089cbdae54235de4574c4b7a22971acedbf8ae506664ca0c55092b516c",
     "scripts/actionlint_compat.py": "f6dfd402d63eaaee7c22ec2050724edab1b0705b421e7171b8678e57d7f54110",
     "scripts/change_scope.py": "bbe924d8a807a0bfb0c8560b81c7664571568a6ee067fcad290821eef504ebc6",
     "scripts/release.py": "5a91eda4071265fbb13d73e0b49a16339e3a996bf68ed07d372203b4b0eb5492"
